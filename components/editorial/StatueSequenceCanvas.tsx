@@ -173,15 +173,15 @@ export const StatueSequenceCanvas: React.FC<StatueSequenceCanvasProps> = ({
         const ih = img.naturalHeight || 720;
         const isMobile = window.innerWidth < 768;
 
-        // Mobile (<768px): Frame statue face & hand centered in upper/central half of the screen
+        // Mobile (<768px): Frame statue face & hand centered with subtle scroll parallax glide
         // Desktop (>=768px): Full-bleed cover with smooth camera pan
         const baseScale = isMobile
-          ? Math.max((cw / iw) * 1.42, (ch * 0.68) / ih)
+          ? Math.max((cw / iw) * 1.38, (ch * 0.66) / ih)
           : Math.max(cw / iw, ch / ih);
         const dw = iw * baseScale;
         const dh = ih * baseScale;
 
-        // Camera horizontal pan across the 4 chapters (desktop only, strictly clamped)
+        // Camera horizontal pan across the chapters (subtle on mobile, full pan on desktop)
         let shiftXNorm = 0;
         if (window.innerWidth >= 1024) {
           if (clampedProgress < 0.25) {
@@ -195,10 +195,13 @@ export const StatueSequenceCanvas: React.FC<StatueSequenceCanvasProps> = ({
             const ease = t * t * (3 - 2 * t);
             shiftXNorm = 0.12 * (1 - ease);
           }
+        } else if (isMobile) {
+          // Subtle sinusoidal drift on mobile scroll so thumb-scrolling feels responsive & alive
+          shiftXNorm = Math.sin(clampedProgress * Math.PI) * 0.045;
         }
 
         const dx = (cw - dw) * 0.5 + shiftXNorm * cw;
-        const dy = isMobile ? ch * 0.03 : (ch - dh) * 0.5;
+        const dy = isMobile ? ch * (0.04 - clampedProgress * 0.03) : (ch - dh) * 0.5;
 
         // Clear only uncovered margins if shift creates side letterbox (zero full-canvas black wipe)
         ctx.fillStyle = '#050508';
@@ -262,7 +265,7 @@ export const StatueSequenceCanvas: React.FC<StatueSequenceCanvasProps> = ({
           opacity: 0.55,
           transform: 'translate(-50%, -52%)',
         }}
-        className="hidden sm:block absolute top-1/2 left-1/2 w-[460px] h-[460px] md:w-[600px] md:h-[600px] rounded-full bg-white/[0.04] blur-3xl z-10 pointer-events-none"
+        className="absolute top-[38%] sm:top-1/2 left-1/2 w-[300px] h-[300px] sm:w-[460px] sm:h-[460px] md:w-[600px] md:h-[600px] rounded-full bg-white/[0.045] blur-3xl z-10 pointer-events-none"
       />
 
       {/* 252-Frame Sequence Canvas */}
@@ -289,11 +292,12 @@ export const StatueSequenceCanvas: React.FC<StatueSequenceCanvasProps> = ({
         }}
       />
 
-      {/* Mobile Lower-Half Contrast Gradient (< 768px): keeps upper statue face & hand clear while ensuring 100% text contrast below */}
+      {/* Mobile Lower-Half Contrast Gradient (< 768px): keeps upper statue face & hand clear while ensuring text contrast below */}
       <div
-        className="block md:hidden absolute inset-x-0 bottom-0 h-[62%] z-20 pointer-events-none"
+        className="block md:hidden absolute inset-x-0 bottom-0 h-[56%] z-20 pointer-events-none"
         style={{
-          background: 'linear-gradient(to top, #0a0a0a 45%, transparent 100%)',
+          background:
+            'linear-gradient(to top, rgba(5,5,8,0.92) 38%, rgba(5,5,8,0.45) 75%, transparent 100%)',
         }}
       />
 

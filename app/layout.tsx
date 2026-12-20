@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Gabriel Suenaga — Software Developer & AI Specialist',
+  title: 'Gabriel Suenaga — Desenvolvedor Front-end & Sistemas com IA',
   description:
-    'Portfólio Editorial de Gabriel Suenaga. Engenharia de Software Full-Stack (Next.js, TypeScript, Python), Arquitetura SaaS e Inteligência Artificial.',
+    'Portfólio de Gabriel Suenaga, Desenvolvedor Front-end & Sistemas com IA em Douradina, PR. Sites, landing pages, sistemas sob medida e automações para pequenos negócios.',
   icons: {
     icon: '/favicon.svg',
   },

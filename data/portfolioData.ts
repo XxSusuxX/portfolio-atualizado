@@ -93,24 +93,38 @@ export interface CodeSnippet {
   code: string;
 }
 
+export interface ServicePackageItem {
+  id: string;
+  name: string;
+  price: string;
+  deadline: string;
+  description: string;
+  features: string[];
+  whatsappUrl: string;
+  highlight?: boolean;
+}
+
 export const PROFILE_DATA = {
   name: 'Gabriel Suenaga',
   age: '21 anos',
   location: 'Douradina, Paraná — Brasil',
   workMode: 'Douradina, PR • Remoto / Híbrido',
-  role: 'Desenvolvedor de Software | Next.js • React • TypeScript • Python | Automação & SaaS',
-  heroTitle: 'Olá, eu sou o Gabriel Suenaga.',
+  role: 'Desenvolvedor Front-end & Sistemas com IA',
+  heroTitle: 'Construindo ideias que escalam.',
   heroSubtitle:
-    'Desenvolvedor de Software Full-Stack (Next.js, React, TypeScript, Python & FastAPI). Proativo, trabalhador incansável e criador de sistemas: sei o que fazer, como criar, gerenciar e executar do zero até a produção.',
+    'Crio sites, sistemas e automações com IA que trazem clientes para pequenos negócios — rápidos no celular, fáceis de usar e prontos para vender.',
+  aboutHistory:
+    'Sou Gabriel Suenaga, de Douradina, PR. Comecei aos 16 na informática por causa dos jogos — fui juntando dinheiro e melhorando meu setup peça por peça. Na escola, fiz um curso gratuito de lógica de programação e nunca mais parei. Hoje trabalho de dia na construção civil e programo à noite. Sou Técnico em Desenvolvimento de Sistemas e Engenheiro Front-end pela EBAC. Crio sites, sistemas e automações com IA para pequenos negócios que precisam vender mais, com um site rápido, bonito no celular e fácil de usar.',
   executivePitch:
-    'Não tive as oportunidades de mão beijada: aprendi o valor do trabalho duro capinando na roça, descarregando caminhões, liderando turnos na fábrica e pegando no pesado na construção civil. Toda essa resiliência é canalizada em noites de código limpo, arquitetura multi-tenant escalável e automações de alta entrega.',
+    'Trabalho de dia na construção civil e programo à noite. Transformo essa disciplina em sites rápidos no celular, sistemas sob medida e automações com IA para pequenos negócios.',
   summaryQuote:
-    'Minha jornada na tecnologia não é convencional: divido minha rotina trabalhando na construção civil — colocando a mão na massa na caixaria, amarração e concreto — e dedicando minhas noites para escrever código limpo, criar SaaS e automatizar processos.',
+    'Minha jornada na tecnologia une rotina prática na construção civil durante o dia e desenvolvimento de sites, sistemas e automações com IA à noite.',
   email: 'gabriel.hneus@gmail.com',
   phone: '(44) 99828-9752',
   portfolioUrl: 'https://gabriel-suenaga.vercel.app/',
+  whatsappBaseUrl: 'https://wa.me/5544998289752',
   whatsappUrl:
-    'https://wa.me/5544998289752?text=Ol%C3%A1%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade.',
+    'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento.',
   githubUrl: 'https://github.com/xxsusuxx',
   linkedinUrl: 'https://www.linkedin.com/in/gabriel-suenaga',
   instagramUrl: 'https://instagram.com/gabrielsu.dev',
@@ -279,20 +293,72 @@ export const HUD_STORY_BLOCKS: AboutStoryBlock[] = [
 
 export const TESTIMONIALS_DATA: TestimonialItem[] = [
   {
-    id: 'mariles',
-    author: 'Mariles Carvalho',
-    role: 'Consultora de Carreira',
+    id: 'placeholder-projeto-base',
+    author: '[NOME DO RESPONSÁVEL — PROJETO BASE]',
+    role: 'Projeto Base • Jornal local',
     quote:
-      'Gabriel é um aluno determinado, focado e extremamente proativo, sempre aberto para aprender e motivado por desafios. Sua capacidade de conciliar o trabalho duro com a evolução técnica é admirável.',
-    highlight: 'Focado, Proativo & Determinado',
+      '[INSERIR DEPOIMENTO REAL — espaço reservado para o feedback sobre a entrega do Projeto Base.]',
+    highlight: 'Aguardando depoimento real',
   },
   {
-    id: 'sergio',
-    author: 'Sergio Melato',
-    role: 'Professor de Tecnologia',
+    id: 'placeholder-primeiro-cliente',
+    author: '[NOME DO CLIENTE]',
+    role: 'Primeiro cliente freelance • [EMPRESA / NEGÓCIO]',
     quote:
-      'Gabriel possui excelentes habilidades técnicas e aprende muito rápido. Tem uma facilidade incomum para assimilar conceitos complexos e aplicar diretamente na prática. Recomendo-o sem ressalvas.',
-    highlight: 'Aprende Rápido & Excelência Técnica',
+      '[INSERIR DEPOIMENTO REAL — espaço reservado para avaliação do primeiro cliente freelance.]',
+    highlight: 'Aguardando depoimento real',
+  },
+];
+
+export const SERVICE_PACKAGES: ServicePackageItem[] = [
+  {
+    id: 'landing-page',
+    name: 'Landing Page',
+    price: 'A partir de R$ 890',
+    deadline: 'Prazo: 5 a 7 dias úteis',
+    description:
+      'Página única focada em apresentar seu serviço e converter visitantes em contatos no WhatsApp.',
+    features: [
+      '1 página responsiva (celular e desktop)',
+      'Botão de WhatsApp e formulário de contato',
+      'SEO básico para aparecer no Google',
+      '2 rodadas de revisão inclusas',
+    ],
+    whatsappUrl:
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Tenho%20interesse%20no%20pacote%20de%20Landing%20Page%20e%20quero%20um%20or%C3%A7amento.',
+  },
+  {
+    id: 'site-institucional',
+    name: 'Site Institucional',
+    price: 'A partir de R$ 1.890',
+    deadline: 'Prazo: 10 a 15 dias úteis',
+    description:
+      'Site completo para empresas e prestadores que precisam passar autoridade e apresentar vários serviços.',
+    features: [
+      'Até 5 páginas responsivas',
+      'SEO estruturado para buscas locais',
+      'Integração com WhatsApp e Google',
+      '2 rodadas de revisão inclusas',
+    ],
+    whatsappUrl:
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Tenho%20interesse%20no%20pacote%20de%20Site%20Institucional%20e%20quero%20um%20or%C3%A7amento.',
+    highlight: true,
+  },
+  {
+    id: 'sistema-sob-medida',
+    name: 'Sistema sob medida / SaaS',
+    price: 'A partir de R$ 4.900 (MVP enxuto)',
+    deadline: 'Prazo: conforme escopo, definido no briefing',
+    description:
+      'Ferramenta criada para a rotina do seu negócio substituir planilhas, ligar atendimento ou automatizar tarefas.',
+    features: [
+      'Agendamento online e gestão de clientes',
+      'Painel administrativo e controle de dados',
+      'Automação com IA conforme a necessidade',
+      'Implantação assistida e treinamento de uso inclusos',
+    ],
+    whatsappUrl:
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Preciso%20de%20um%20Sistema%20sob%20medida%20%2F%20SaaS%20e%20quero%20conversar%20sobre%20o%20escopo.',
   },
 ];
 
@@ -532,23 +598,23 @@ export const LANGUAGES_DATA: { lang: string; level: string }[] = [
 export const PROJECTS_DATA: ProjectItem[] = [
   {
     id: 'petnexus',
-    title: 'PetNexus — Sistema SaaS Multi-Tenant para Pet Shops',
-    shortTitle: 'PetNexus SaaS',
-    subtitle: 'Ecossistema SaaS Autoral Completo para Gestão e Automação de Pet Shops',
+    title: 'PetNexus — SAAS • SOLUÇÃO COMPLETA PARA PET SHOPS',
+    shortTitle: 'PetNexus',
+    subtitle: 'Portal do tutor + gestão do pet shop no mesmo sistema',
     description:
-      'Sistema SaaS multi-tenant completo end-to-end: agenda, operação ao vivo, PDV, prontuário e Supabase.',
+      'Produto SaaS que eu construí do zero para pet shops pararem de perder cliente por desorganização: agenda visual, operação ao vivo, PDV e prontuário para a equipe, e um portal onde o tutor acompanha banho, consulta e vacinas em tempo real. Inclui página de vendas separada, com planos, checkout Pix/cartão e implantação assistida.',
     fullDescription:
-      'Projeto principal destacado no currículo e LinkedIn (https://petnexus.vercel.app/): Arquitetura e desenvolvimento completo do PetNexus, um ecossistema SaaS autoral focado na gestão inteligente e automação para pet shops. Criado end-to-end com React, Next.js, TypeScript e Supabase (PostgreSQL, Auth, Row Level Security e Realtime), unificando o Painel Admin (Agenda, Operação Ao Vivo, PDV, Prontuário, Equipe, Financeiro) e o Portal do Cliente/Tutor.',
-    stack: ['Next.js', 'React', 'TypeScript', 'Supabase'],
+      'Produto SaaS que eu construí do zero para pet shops pararem de perder cliente por desorganização: agenda visual, operação ao vivo, PDV e prontuário para a equipe, e um portal onde o tutor acompanha banho, consulta e vacinas em tempo real. Inclui página de vendas separada, com planos, checkout Pix/cartão e implantação assistida.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Stripe'],
     badgeColors: ['#FF7A2F', '#7C3AED', '#10B981', '#3B82F6'],
     category: 'SaaS',
-    status: '🟢 Em Produção • SaaS Principal',
+    status: 'SAAS • SOLUÇÃO COMPLETA PARA PET SHOPS',
     previewTheme: 'petnexus',
-    featuredRibbon: 'SAAS PRINCIPAL',
-    githubUrl: 'https://github.com/xxsusuxx',
+    featuredRibbon: 'SAAS',
+    githubUrl: 'https://github.com/xxsusuxx/sistema-pet-shop-saas',
     liveUrl: 'https://petnexus.vercel.app/',
     whatsappUrl:
-      'https://wa.me/5544998289752?text=Ol%C3%A1%20Gabriel!%20Vi%20o%20PetNexus%20SaaS%20no%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20sua%20arquitetura.',
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20o%20PetNexus%20no%20seu%20portf%C3%B3lio%20e%20quero%20um%20assim%20para%20meu%20neg%C3%B3cio.',
     architecture: [
       'Desenvolvimento end-to-end de regras de negócio, modelagem relacional e interface reativa',
       'Isolamento Multi-Tenant seguro com Row Level Security (RLS) no Supabase / PostgreSQL',
@@ -626,29 +692,29 @@ export const PROJECTS_DATA: ProjectItem[] = [
   },
   {
     id: 'douradina-multiservicos',
-    title: 'Douradina MultiServiços — Hub Web & WhatsApp',
-    shortTitle: 'MultiServiços Hub',
-    subtitle: 'Plataforma Regional de Contratação de Serviços com Triagem Inteligente',
+    title: 'Douradina MultiServiços — Plataforma local • Utilidades',
+    shortTitle: 'Douradina MultiServiços',
+    subtitle: 'Hub de serviços locais em Douradina e região com contato direto',
     description:
-      'Hub web que conecta clientes a profissionais locais com triagem dinâmica e orçamento direto no WhatsApp.',
+      'Morador de Douradina não achava prestador de confiança para limpeza, faxina e pequenos reparos. Criei um hub que reúne os serviços, mostra o que cada um faz e facilita o contato direto, com antes/depois do serviço.',
     fullDescription:
-      'Plataforma digital desenvolvida para Douradina-PR e região com foco em conectar moradores e empresas a serviços de manutenção, reformas e limpezas. Conta com formulário interativo de seleção múltipla, triagem automatizada de demanda e integração direta com a API do WhatsApp para agilizar orçamentos.',
-    stack: ['React', 'TypeScript', 'Tailwind', 'WhatsApp API'],
+      'Plataforma digital desenvolvida para Douradina e região com foco em conectar moradores e empresas a serviços de limpeza, faxina e pequenos reparos, mostrando o que cada serviço entrega (com antes/depois) e facilitando o contato direto via WhatsApp.',
+    stack: ['Next.js', 'Tailwind CSS', 'TypeScript'],
     badgeColors: ['#FF7A2F', '#06B6D4', '#7C3AED', '#10B981'],
     category: 'Web App',
-    status: '🟢 Em Produção',
+    status: 'Plataforma local • Utilidades',
     previewTheme: 'douradina',
     githubUrl: 'https://github.com/xxsusuxx',
     liveUrl: 'https://douradinamultiservicos.vercel.app/',
     whatsappUrl:
-      'https://wa.me/5544998289752?text=Ol%C3%A1%20Gabriel!%20Gostaria%20de%20saber%20mais%20sobre%20a%20Douradina%20MultiServi%C3%A7os.',
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Vi%20o%20Douradina%20MultiServi%C3%A7os%20e%20quero%20um%20assim%20para%20meu%20neg%C3%B3cio.',
     architecture: [
       'Seleção múltipla de serviços com triagem dinâmica de escopo e urgência',
       'Formatação automatizada de pedido e despacho direto para atendimento via WhatsApp',
-      'Interface mobile-first de alta conversão otimizada para carregamento instantâneo',
+      'Interface mobile-first otimizada para Douradina e região',
     ],
     metrics: [
-      { label: 'Região', value: 'Douradina-PR' },
+      { label: 'Região', value: 'Douradina e região' },
       { label: 'Integração', value: 'WhatsApp Direct' },
       { label: 'Deploy', value: 'Vercel Live' },
     ],

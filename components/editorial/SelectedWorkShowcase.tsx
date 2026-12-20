@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, MessageCircle, Code2 } from 'lucide-react';
 import { PROFILE_DATA } from '@/data/portfolioData';
 
 export interface ProjectCardData {
@@ -10,26 +10,73 @@ export interface ProjectCardData {
   tag: string;
   tagHighlight?: boolean;
   description: string;
+  highlights?: string[];
   tags: string[];
   image: string;
+  imageAlt?: string;
+  imageFit?: 'cover' | 'contain';
   fallbackImage?: string;
   secondaryImage?: string;
   secondaryLabel?: string;
-  href: string;
+  secondaryUrl?: string;
+  demoUrl?: string;
+  demoLabel?: string;
+  repoUrl?: string;
+  whatsappText: string;
+  whatsappLabel: string;
 }
 
 const FEATURED_PROJECTS: ProjectCardData[] = [
   {
     id: 'petnexus',
     title: 'PetNexus',
-    tag: 'SAAS • GESTÃO & VENDAS',
+    tag: 'SAAS • SOLUÇÃO COMPLETA PARA PET SHOPS',
     description:
-      'Sistema completo para pet shops com agendamentos, clientes, controle operacional e página de vendas de alta conversão.',
+      'Produto SaaS que eu construí do zero para pet shops pararem de perder cliente por desorganização: agenda visual, operação ao vivo, PDV e prontuário para a equipe, e um portal onde o tutor acompanha banho, consulta e vacinas em tempo real. Inclui página de vendas separada, com planos, checkout Pix/cartão e implantação assistida.',
+    highlights: [
+      'Portal do tutor + gestão do pet shop no mesmo sistema',
+      'Página de vendas com planos e pagamento online',
+      'Next.js, TypeScript, Supabase e Stripe',
+    ],
     tags: ['Next.js', 'TypeScript', 'Supabase', 'Stripe'],
     image: '/projects/petnexus.png',
+    imageAlt: 'PetNexus — solução completa para pet shops',
     secondaryImage: '/projects/petnexusoferta.png',
-    secondaryLabel: 'Página de Vendas',
-    href: 'https://petnexus.vercel.app/',
+    secondaryLabel: 'Página de vendas',
+    secondaryUrl: 'https://petnexusoferta.vercel.app/#planos',
+    demoUrl: 'https://petnexus.vercel.app/',
+    demoLabel: 'Ver produto',
+    whatsappText:
+      'Olá, Gabriel! Vi o PetNexus no seu portfólio e quero um assim para meu negócio.',
+    whatsappLabel: 'Quero um assim para meu negócio',
+  },
+  {
+    id: 'granja-suenaga',
+    title: 'Granja Suenaga',
+    tag: 'Agrotech • Sistema sob medida',
+    description:
+      'Granja controlava estoque, ração e plantel em planilha e papel, e perdia insumo sem perceber. Criei um sistema sob medida para controlar estoque, ração, insumos e plantel em um só lugar, para saber o que tem, o que falta e o que precisa comprar.',
+    tags: ['React', 'TypeScript', 'Supabase'],
+    image: '/projects/granja-suenaga.png',
+    imageFit: 'contain',
+    repoUrl: 'https://github.com/xxsusuxx/Gestao-de-Granja',
+    whatsappText:
+      'Olá, Gabriel! Vi o sistema Granja Suenaga no seu portfólio e quero um assim para meu negócio.',
+    whatsappLabel: 'Quero um assim para meu negócio',
+  },
+  {
+    id: 'douradina-multiservicos',
+    title: 'Douradina MultiServiços',
+    tag: 'Plataforma local • Douradina e região',
+    description:
+      'Morador de Douradina não achava prestador de confiança para limpeza, faxina e pequenos reparos. Criei um hub que reúne os serviços, mostra o que cada um faz e facilita o contato direto, com antes/depois do serviço.',
+    tags: ['Next.js', 'Tailwind CSS', 'TypeScript'],
+    image: '/projects/douradinamultiservicos.png',
+    imageFit: 'contain',
+    demoUrl: 'https://douradinamultiservicos.vercel.app/',
+    whatsappText:
+      'Olá, Gabriel! Vi o Douradina MultiServiços no seu portfólio e quero um assim para meu negócio.',
+    whatsappLabel: 'Quero um assim para meu negócio',
   },
   {
     id: 'rsam-b2b',
@@ -37,42 +84,27 @@ const FEATURED_PROJECTS: ProjectCardData[] = [
     tag: 'B2B MARKETPLACE • EM DESENVOLVIMENTO',
     tagHighlight: true,
     description:
-      'Marketplace atacadista conectando indústrias e fornecedores brasileiros a distribuidores.',
+      'Marketplace atacadista em desenvolvimento, conectando indústrias e fornecedores brasileiros a distribuidores.',
     tags: ['Next.js', 'Tailwind CSS', 'TypeScript'],
     image: '/projects/rsam-b2b.jpg',
     fallbackImage: '/projects/rsam-b2b.png',
-    href: PROFILE_DATA.githubUrl,
-  },
-  {
-    id: 'granja-suenaga',
-    title: 'Granja Suenaga',
-    tag: 'AGROTECH • SISTEMA SOB MEDIDA',
-    description:
-      'Sistema de gestão avícola desenvolvido sob medida para controle de estoque, ração, insumos e plantel.',
-    tags: ['React', 'TypeScript', 'Supabase'],
-    image: '/projects/granja-suenaga.png',
-    href: PROFILE_DATA.githubUrl,
-  },
-  {
-    id: 'douradina-multiservicos',
-    title: 'Douradina MultiServiços',
-    tag: 'PLATAFORMA LOCAL • UTILIDADES',
-    description:
-      'Hub digital unificado de serviços locais para Douradina e região, conectando clientes e prestadores com agilidade.',
-    tags: ['Next.js', 'Tailwind CSS', 'TypeScript'],
-    image: '/projects/douradinamultiservicos.png',
-    href: 'https://douradinamultiservicos.vercel.app/',
+    whatsappText:
+      'Olá, Gabriel! Vi o RSAM B2B no seu portfólio e quero ser avisado quando estiver disponível.',
+    whatsappLabel: 'Quero ser avisado',
   },
 ];
 
+const buildWhatsAppLink = (message: string) =>
+  `${PROFILE_DATA.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
+
 export const SelectedWorkShowcase: React.FC = () => {
   return (
-    <div id="projetos-grid" className="w-full">
+    <div id="projetos-grid" className="w-full space-y-6">
       {/* Compact Header Row */}
-      <div className="work-header-row flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-3 border-b border-white/10">
+      <div className="work-header-row flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
         <div className="flex items-center gap-3">
-          <span className="font-mono text-[11px] sm:text-xs tracking-[0.24em] uppercase text-offwhite font-medium">
-            PROJETOS EM DESTAQUE
+          <span className="font-mono text-xs tracking-[0.18em] uppercase text-offwhite font-medium">
+            Projetos em Destaque
           </span>
           <span className="hidden sm:block w-12 h-[1px] bg-white/20" />
         </div>
@@ -81,28 +113,25 @@ export const SelectedWorkShowcase: React.FC = () => {
           href={PROFILE_DATA.githubUrl}
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.18em] uppercase text-muted hover:text-amber-200 transition-colors w-fit"
+          className="group inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.12em] uppercase text-muted hover:text-amber-200 transition-colors w-fit"
         >
-          <span>Repositórios no GitHub</span>
+          <span>GitHub</span>
           <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
       </div>
 
-      {/* Responsive Project Cards Grid (grid-cols-1 gap-4 on mobile -> 4 cols on desktop) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+      {/* Responsive Project Cards Grid (1 col mobile -> 2 cols desktop for better reading & CTAs) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {FEATURED_PROJECTS.map((project) => (
-          <a
+          <article
             key={project.id}
-            href={project.href}
-            target="_blank"
-            rel="noreferrer"
-            className="work-card group flex flex-col justify-between border border-white/10 hover:border-amber-300/40 transition-all duration-500 rounded-lg overflow-hidden bg-black/40 hover:bg-black/60 backdrop-blur-[2px]"
+            className="work-card group min-w-0 flex flex-col justify-between border border-white/10 hover:border-white/25 transition-colors duration-300 rounded-md overflow-hidden bg-black/50 backdrop-blur-[2px]"
           >
             {/* Top Real Project Thumbnail */}
-            <div className="relative aspect-video w-full overflow-hidden rounded-t-lg border-b border-white/10 bg-obsidian">
+            <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-obsidian">
               <img
                 src={project.image}
-                alt={`Preview do projeto ${project.title}`}
+                alt={project.imageAlt || `Preview do projeto ${project.title}`}
                 loading="lazy"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -111,67 +140,180 @@ export const SelectedWorkShowcase: React.FC = () => {
                     target.src = project.fallbackImage;
                   }
                 }}
-                className="aspect-video w-full object-cover rounded-t-lg border-b border-white/10 transition-transform duration-700 group-hover:scale-[1.04]"
+                className={
+                  project.imageFit === 'contain'
+                    ? 'aspect-video w-full object-contain object-center'
+                    : 'aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]'
+                }
               />
 
-              {/* Subtle Hover Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15 opacity-55 group-hover:opacity-25 transition-opacity duration-300 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15 opacity-55 group-hover:opacity-30 transition-opacity duration-300 pointer-events-none" />
 
-              {/* Integrated Sales Page Secondary Preview for PetNexus */}
-              {project.secondaryImage && (
-                <div className="absolute bottom-2 right-2 z-10 flex items-center gap-1.5 px-1.5 py-1 rounded bg-black/80 border border-white/15 backdrop-blur-md">
-                  <img
-                    src={project.secondaryImage}
-                    alt={`${project.title} - ${project.secondaryLabel}`}
-                    loading="lazy"
-                    className="w-8 h-5 object-cover rounded-[2px] border border-white/10"
-                  />
-                  <span className="font-mono text-[8px] tracking-wider uppercase text-offwhite/90 pr-0.5">
-                    {project.secondaryLabel}
-                  </span>
+              {project.tagHighlight && (
+                <div className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-sm border border-amber-300/40 bg-black/80 backdrop-blur-md font-mono text-[10px] tracking-[0.14em] uppercase text-amber-300">
+                  Em desenvolvimento
                 </div>
               )}
+
+              {/* Integrated Sales Page Secondary Preview for PetNexus */}
+              {project.secondaryImage &&
+                (project.secondaryUrl ? (
+                  <a
+                    href={project.secondaryUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.title} — ${project.secondaryLabel || 'Página de vendas'}`}
+                    className="absolute bottom-3 right-3 z-10 flex items-center gap-2 px-2 py-1 rounded-sm bg-black/80 hover:bg-black/95 border border-white/15 hover:border-amber-300/50 backdrop-blur-md transition-colors"
+                  >
+                    <img
+                      src={project.secondaryImage}
+                      alt={`${project.title} — ${project.secondaryLabel || 'Página de vendas'}`}
+                      loading="lazy"
+                      className="w-8 h-5 object-cover rounded-[2px] border border-white/10"
+                    />
+                    <span className="font-mono text-[10px] tracking-wider text-offwhite/90">
+                      {project.secondaryLabel}
+                    </span>
+                  </a>
+                ) : (
+                  <div className="absolute bottom-3 right-3 z-10 flex items-center gap-2 px-2 py-1 rounded-sm bg-black/80 border border-white/15 backdrop-blur-md">
+                    <img
+                      src={project.secondaryImage}
+                      alt={`${project.title} - ${project.secondaryLabel}`}
+                      loading="lazy"
+                      className="w-8 h-5 object-cover rounded-[2px] border border-white/10"
+                    />
+                    <span className="font-mono text-[10px] tracking-wider text-offwhite/90">
+                      {project.secondaryLabel}
+                    </span>
+                  </div>
+                ))}
             </div>
 
             {/* Card Content */}
-            <div className="p-4 sm:p-5 flex flex-col justify-between flex-1">
+            <div className="p-4 sm:p-5 flex flex-col justify-between flex-1 gap-4">
               <div>
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  {project.tagHighlight ? (
-                    <span className="inline-block px-2 py-0.5 rounded-sm border border-amber-400/30 bg-amber-400/10 font-mono text-[9px] tracking-[0.16em] uppercase text-amber-300">
-                      {project.tag}
-                    </span>
-                  ) : (
-                    <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-amber-300/85">
-                      {project.tag}
-                    </span>
-                  )}
-                  <ArrowUpRight className="w-3.5 h-3.5 text-offwhite/40 group-hover:text-amber-200 transition-colors shrink-0 mt-0.5" />
-                </div>
+                <span className="font-mono text-[11px] tracking-[0.12em] uppercase text-amber-300/90 block mb-1.5">
+                  {project.tag}
+                </span>
 
-                <h3 className="font-serif text-lg sm:text-xl text-offwhite group-hover:text-amber-200 transition-colors font-normal tracking-wide">
+                <h3 className="font-serif text-xl sm:text-2xl text-offwhite font-normal tracking-tight">
                   {project.title}
                 </h3>
 
-                <p className="mt-2 font-sans text-xs text-offwhite/75 leading-relaxed font-light">
+                <p className="mt-2.5 font-sans text-sm text-offwhite/80 leading-relaxed font-light">
                   {project.description}
                 </p>
+
+                {project.highlights && project.highlights.length > 0 && (
+                  <ul className="mt-3 space-y-1.5">
+                    {project.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 font-sans text-xs text-offwhite/75 leading-relaxed font-light"
+                      >
+                        <span
+                          className="mt-1.5 h-1 w-1 rounded-full bg-amber-300/80 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {/* Tech Stack Tags */}
+                <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-sm bg-white/[0.04] border border-white/10 font-mono text-[11px] text-offwhite/80"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              {/* Tech Stack Tags */}
-              <div className="mt-4 pt-3 border-t border-white/[0.07] flex flex-wrap items-center gap-1.5">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 rounded-sm bg-white/[0.04] border border-white/10 font-mono text-[9px] tracking-wider text-offwhite/80"
-                  >
-                    {tag}
-                  </span>
-                ))}
+              {/* Card Actions */}
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite transition-all"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>{project.demoLabel || 'Ver demo'}</span>
+                    </a>
+                  )}
+                  {project.secondaryUrl && (
+                    <a
+                      href={project.secondaryUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite transition-all"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>{project.secondaryLabel || 'Página de vendas'}</span>
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite/85 transition-all"
+                    >
+                      <Github className="w-3.5 h-3.5" />
+                      <span>Repositório</span>
+                    </a>
+                  )}
+                </div>
+
+                <a
+                  href={buildWhatsAppLink(project.whatsappText)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-sm bg-amber-300 hover:bg-amber-200 active:scale-[0.985] text-obsidian font-mono text-[11px] font-semibold transition-all w-full sm:w-auto"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span>{project.whatsappLabel}</span>
+                </a>
               </div>
             </div>
-          </a>
+          </article>
         ))}
+      </div>
+
+      {/* Estudo de Caso Curto — Projeto Base */}
+      <div className="p-5 rounded-md border border-white/10 bg-black/45 backdrop-blur-[2px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-cyan-300/90">
+            <Code2 className="w-3.5 h-3.5" />
+            <span>ESTUDO DE CASO • JORNAL LOCAL • SÃO PAULO</span>
+          </div>
+          <h3 className="font-serif text-lg sm:text-xl text-offwhite font-normal">
+            Projeto Base
+          </h3>
+          <p className="font-sans text-xs sm:text-sm text-offwhite/75 leading-relaxed font-light max-w-2xl">
+            Jornal local de São Paulo em WordPress com Elementor. Eu manipulava e organizava os
+            dados de mídia e o conteúdo editorial — matérias, imagens e páginas — mantendo o site
+            atualizado, responsivo e fácil de ler no celular.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+          {['WordPress', 'Elementor', 'Conteúdo Editorial', 'Mídia'].map((tech) => (
+            <span
+              key={tech}
+              className="px-2.5 py-1 rounded-sm bg-white/[0.04] border border-white/10 font-mono text-[11px] text-offwhite/80"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X } from 'lucide-react';
 import { PROFILE_DATA } from '@/data/portfolioData';
 
 export interface EditorialHeaderProps {
-  activeSection: number; // 0: Inicio, 1: Construcao, 2: Projetos, 3: Contato
+  activeSection: number; // 0: Inicio, 1: Construcao, 2: Projetos, 3: Servicos, 4: Processo, 5: Contato
   onNavigateSection: (index: number) => void;
 }
 
@@ -14,7 +14,9 @@ const NAV_ITEMS = [
   { label: 'INÍCIO', index: 0 },
   { label: 'CONSTRUÇÃO', index: 1 },
   { label: 'PROJETOS', index: 2 },
-  { label: 'CONTATO', index: 3 },
+  { label: 'SERVIÇOS', index: 3 },
+  { label: 'PROCESSO', index: 4 },
+  { label: 'CONTATO', index: 5 },
 ];
 
 export const EditorialHeader: React.FC<EditorialHeaderProps> = ({
@@ -23,16 +25,44 @@ export const EditorialHeader: React.FC<EditorialHeaderProps> = ({
 }) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
-      const scrolled = window.scrollY > 24;
+      const scrollY = window.scrollY;
+      const scrolled = scrollY > 24;
       setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+
+      if (progressBarRef.current) {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+        progressBarRef.current.style.transform = `scaleX(${pct.toFixed(4)})`;
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [drawerOpen]);
 
   const handleJump = (idx: number) => {
     setDrawerOpen(false);
@@ -43,19 +73,31 @@ export const EditorialHeader: React.FC<EditorialHeaderProps> = ({
 
   return (
     <>
+      {/* Continuous Top Scroll Progress Bar (Mobile & Desktop) */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 h-[2px] z-50 bg-white/[0.06] pointer-events-none"
+      >
+        <div
+          ref={progressBarRef}
+          style={{ transform: 'scaleX(0)' }}
+          className="h-full w-full origin-left bg-gradient-to-r from-amber-300 via-amber-200 to-cyan-300 will-change-transform"
+        />
+      </div>
+
       {/* Top Minimal Museum Navbar with Scroll Gradient Mask & Backdrop Blur */}
       <header
-        className={`fixed top-0 left-0 right-0 z-40 px-5 sm:px-12 lg:px-20 transition-all duration-300 pointer-events-none ${
+        className={`fixed top-0 left-0 right-0 z-40 px-4 sm:px-12 lg:px-20 transition-all duration-300 pointer-events-none ${
           isScrolled
-            ? 'py-4 sm:py-5 backdrop-blur-md bg-gradient-to-b from-[#050508]/95 via-[#050508]/80 to-transparent [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]'
-            : 'py-5 sm:py-7 bg-gradient-to-b from-[#050508]/70 to-transparent'
+            ? 'py-3.5 sm:py-5 backdrop-blur-md bg-gradient-to-b from-[#050508]/95 via-[#050508]/80 to-transparent [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]'
+            : 'py-4 sm:py-7 bg-gradient-to-b from-[#050508]/70 to-transparent'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Wordmark */}
           <button
             onClick={() => handleJump(0)}
-            className="pointer-events-auto font-serif text-base sm:text-xl tracking-[0.12em] text-offwhite hover:text-white transition-colors text-left shrink-0"
+            className="pointer-events-auto font-serif text-[15px] sm:text-xl tracking-[0.1em] sm:tracking-[0.12em] text-offwhite hover:text-white transition-colors text-left shrink-0 py-1"
           >
             Gabriel Suenaga
           </button>
@@ -237,7 +279,9 @@ export const EditorialHeader: React.FC<EditorialHeaderProps> = ({
                     LinkedIn
                   </a>
                   <a
-                    href={`mailto:${PROFILE_DATA.email}`}
+                    href={`mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
+                      'Contato — Portfólio Gabriel Suenaga'
+                    )}`}
                     className="hover:text-offwhite transition-colors"
                   >
                     Email
