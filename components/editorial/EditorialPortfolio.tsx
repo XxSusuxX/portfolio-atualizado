@@ -468,7 +468,21 @@ export const EditorialPortfolio: React.FC = () => {
               </div>
 
               {/* Bloco de História */}
-              <div className="p-6 sm:p-8 rounded-md border border-white/10 bg-black/50 backdrop-blur-[2px]">
+              <div className="p-6 sm:p-8 rounded-md border border-white/10 bg-black/50 backdrop-blur-[2px] grid grid-cols-1 md:grid-cols-[300px_1fr] gap-8 items-center">
+                {/* Foto do Gabriel, maior e centralizada */}
+                <figure className="mx-auto w-60 sm:w-72 md:w-full max-w-[300px] text-center">
+                  <img
+                    src="/gabriel-suenaga.svg"
+                    alt="Gabriel Suenaga"
+                    width={800}
+                    height={800}
+                    loading="lazy"
+                    className="w-full aspect-square object-cover object-center rounded-md border border-amber-300/25 shadow-2xl shadow-black/60"
+                  />
+                  <figcaption className="mt-3 font-mono text-[11px] tracking-[0.18em] uppercase text-offwhite/70">
+                    Gabriel Suenaga • Douradina, PR
+                  </figcaption>
+                </figure>
                 {/* Texto Exato da História */}
                 <div className="space-y-4">
                   <span className="font-mono text-xs uppercase tracking-[0.14em] text-amber-300/90 block">
