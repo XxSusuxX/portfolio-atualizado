@@ -11,14 +11,14 @@
 html {
   background-color: #050508;
   color: #EAEAEA;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip (não hidden) para não quebrar position: sticky */
   scroll-behavior: smooth;
 }
 
 body {
   background-color: #050508;
   color: #EAEAEA;
-  overflow-x: hidden;
+  overflow-x: clip; /* clip (não hidden) para não quebrar position: sticky */
 }
 
 ::selection {
