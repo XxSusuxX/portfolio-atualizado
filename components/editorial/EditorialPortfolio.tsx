@@ -136,6 +136,8 @@ export const EditorialPortfolio: React.FC = () => {
   const progressRef = useRef<number>(0);
 
   const [activeSection, setActiveSection] = useState(0);
+  const [activeStep, setActiveStep] = useState(0);
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   // Formulário simples de contato (envio via WhatsApp ou E-mail sem backend)
   const [leadName, setLeadName] = useState('');
@@ -260,11 +262,25 @@ export const EditorialPortfolio: React.FC = () => {
       if (el) observer.observe(el);
     });
 
+    const stepObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number((entry.target as HTMLElement).dataset.stepIndex ?? 0);
+            setActiveStep(idx);
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -40% 0px', threshold: 0.1 }
+    );
+    stepRefs.current.forEach((el) => { if (el) stepObserver.observe(el); });
+
     const rafRefresh = requestAnimationFrame(() => ScrollTrigger.refresh());
 
     return () => {
       cancelAnimationFrame(rafRefresh);
       observer.disconnect();
+      stepObserver.disconnect();
       ctx.revert();
     };
   }, []);
@@ -609,22 +625,37 @@ export const EditorialPortfolio: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {SERVICE_PACKAGES.map((pkg) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch pt-4">
+                {SERVICE_PACKAGES.map((pkg) => {
+                  const isPremium = pkg.id === 'sistema-sob-medida';
+                  const isMid = pkg.highlight && !isPremium;
+                  return (
                   <div
                     key={pkg.id}
-                    className={`p-6 rounded-md border flex flex-col justify-between gap-6 bg-black/55 backdrop-blur-[2px] transition-colors ${
-                      pkg.highlight
-                        ? 'border-amber-300/45'
-                        : 'border-white/10 hover:border-white/25'
+                    className={`relative p-6 rounded-md border flex flex-col justify-between gap-6 backdrop-blur-[2px] transition-all duration-300 hover:-translate-y-1 ${
+                      isPremium
+                        ? 'border-amber-300/70 bg-gradient-to-b from-amber-300/[0.14] via-white/[0.06] to-black/40 shadow-[0_0_45px_rgba(252,211,77,0.18)] md:-translate-y-3 md:hover:-translate-y-4'
+                        : isMid
+                        ? 'border-white/25 bg-white/[0.05] hover:border-amber-300/50'
+                        : 'border-white/15 bg-white/[0.035] hover:border-white/35'
                     }`}
                   >
+                    {isPremium && (
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber-300 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-obsidian shadow-lg shadow-amber-300/30">
+                        Mais completo • Recomendado
+                      </span>
+                    )}
+                    {isMid && (
+                      <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/30 bg-black/80 px-3.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-offwhite/90">
+                        Para empresas
+                      </span>
+                    )}
                     <div className="space-y-4">
                       <div>
-                        <h4 className="font-serif text-xl text-offwhite font-normal">
+                        <h4 className={`font-serif font-normal ${isPremium ? 'text-2xl text-white' : 'text-xl text-offwhite'}`}>
                           {pkg.name}
                         </h4>
-                        <p className="font-mono text-sm text-amber-300 mt-1.5 font-medium">
+                        <p className={`font-mono mt-1.5 font-semibold ${isPremium ? 'text-lg text-amber-200' : 'text-sm text-amber-300'}`}>
                           {pkg.price}
                         </p>
                         <p className="font-mono text-xs text-muted mt-0.5">
@@ -632,17 +663,17 @@ export const EditorialPortfolio: React.FC = () => {
                         </p>
                       </div>
 
-                      <p className="font-sans text-sm text-offwhite/80 font-light leading-relaxed">
+                      <p className={`font-sans text-sm font-light leading-relaxed ${isPremium ? 'text-offwhite/95' : 'text-offwhite/80'}`}>
                         {pkg.description}
                       </p>
 
-                      <ul className="space-y-2 pt-2 border-t border-white/10">
+                      <ul className={`space-y-2 pt-2 border-t ${isPremium ? 'border-amber-300/25' : 'border-white/10'}`}>
                         {pkg.features.map((feat) => (
                           <li
                             key={feat}
-                            className="flex items-start gap-2 font-sans text-xs sm:text-sm text-offwhite/80 font-light"
+                            className={`flex items-start gap-2 font-sans text-xs sm:text-sm font-light ${isPremium ? 'text-offwhite/95' : 'text-offwhite/80'}`}
                           >
-                            <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                            <Check className={`w-4 h-4 shrink-0 mt-0.5 ${isPremium ? 'text-amber-300' : 'text-emerald-400'}`} />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -654,16 +685,19 @@ export const EditorialPortfolio: React.FC = () => {
                       target="_blank"
                       rel="noreferrer"
                       className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm font-mono text-xs font-semibold uppercase tracking-[0.1em] transition-colors ${
-                        pkg.highlight
-                          ? 'bg-amber-300 hover:bg-amber-200 text-obsidian'
-                          : 'border border-white/20 hover:border-amber-300/60 bg-white/[0.03] text-offwhite'
+                        isPremium
+                          ? 'bg-amber-300 hover:bg-amber-200 text-obsidian shadow-lg shadow-amber-300/25'
+                          : isMid
+                          ? 'border border-amber-300/50 hover:bg-amber-300/10 bg-white/[0.04] text-offwhite'
+                          : 'border border-white/25 hover:border-amber-300/60 bg-white/[0.04] text-offwhite'
                       }`}
                     >
                       <MessageCircle className="w-4 h-4 shrink-0" />
                       <span>Solicitar orçamento</span>
                     </a>
                   </div>
-                ))}
+                  );
+                })}
               </div>
 
               <p className="mt-4 font-sans text-xs sm:text-sm text-muted">
@@ -694,34 +728,105 @@ export const EditorialPortfolio: React.FC = () => {
                 className="font-serif text-[clamp(1.9rem,4.2vw,3.25rem)] leading-[1.12] text-offwhite mb-8 font-normal"
               />
 
-              {/* 3 Etapas com prazo e entregável */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 mb-12">
-                {PROCESS_STEPS.map((item) => (
-                  <div
-                    key={item.step}
-                    className="p-5 sm:p-6 rounded-md border border-white/10 bg-black/50 backdrop-blur-[2px] hover:border-cyan-300/35 transition-colors flex flex-col justify-between gap-4"
-                  >
-                    <div>
-                      <span className="font-mono text-xs tracking-[0.18em] text-cyan-300 block mb-2">
-                        ETAPA {item.step}
-                      </span>
-                      <h3 className="font-serif text-lg sm:text-xl text-offwhite font-normal mb-2">
-                        {item.title}
-                      </h3>
-                      <p className="font-sans text-xs sm:text-sm leading-relaxed text-offwhite/80 font-light">
-                        {item.description}
-                      </p>
-                    </div>
-                    <div className="pt-3 border-t border-white/10 space-y-1">
-                      <p className="font-sans text-xs text-offwhite/75">
-                        {item.deliverable}
-                      </p>
-                      <p className="font-mono text-xs text-amber-300/90">
-                        {item.deadline}
-                      </p>
+              {/* Processo sticky: texto à esquerda, interface à direita trocando com a rolagem */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 mb-12">
+                {/* Interface fixa (sticky) */}
+                <div className="lg:order-2">
+                  <div className="sticky top-20 lg:top-28">
+                    <div className="relative rounded-md border border-cyan-300/25 bg-black/60 backdrop-blur-[2px] overflow-hidden shadow-2xl shadow-black/60">
+                      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+                        <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-300/80" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+                        <span className="ml-3 font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
+                          {activeStep === 0 && 'briefing — escopo aprovado'}
+                          {activeStep === 1 && 'construção — design & código'}
+                          {activeStep === 2 && 'no ar — lançamento'}
+                        </span>
+                      </div>
+                      <div className="relative h-[300px] sm:h-[340px]">
+                        {/* Estado 1: Briefing */}
+                        <div className={`absolute inset-0 p-5 sm:p-6 transition-all duration-500 ${activeStep === 0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
+                          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300 mb-4">O que o seu negócio precisa?</p>
+                          <div className="space-y-3">
+                            {['Objetivo e público definidos', 'Escopo e preço fechados no briefing', 'Prazo combinado antes de começar'].map((line, i) => (
+                              <div key={line} className="flex items-center gap-3 rounded-sm border border-white/10 bg-white/[0.04] px-4 py-3" style={{ transitionDelay: `${i * 90}ms` }}>
+                                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                                <span className="font-sans text-sm text-offwhite/90 font-light">{line}</span>
+                              </div>
+                            ))}
+                          </div>
+                          <p className="mt-5 font-mono text-xs text-amber-300/90">Entregável: resumo do escopo aprovado • Prazo: 1 dia</p>
+                        </div>
+                        {/* Estado 2: Construção */}
+                        <div className={`absolute inset-0 p-5 sm:p-6 transition-all duration-500 ${activeStep === 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
+                          <div className="rounded-sm border border-white/10 bg-white/[0.03] p-4">
+                            <div className="h-3 w-2/3 rounded bg-amber-300/70 mb-3" />
+                            <div className="h-2 w-full rounded bg-white/20 mb-2" />
+                            <div className="h-2 w-5/6 rounded bg-white/15 mb-4" />
+                            <div className="grid grid-cols-3 gap-2 mb-4">
+                              <div className="h-14 rounded-sm bg-cyan-300/15 border border-cyan-300/25" />
+                              <div className="h-14 rounded-sm bg-emerald-400/15 border border-emerald-400/25" />
+                              <div className="h-14 rounded-sm bg-amber-300/15 border border-amber-300/25" />
+                            </div>
+                            <div className="h-9 w-40 rounded-sm bg-amber-300 flex items-center justify-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-obsidian">Botão WhatsApp</div>
+                          </div>
+                          <p className="mt-4 font-mono text-xs text-amber-300/90">Acompanhamento direto • 2 revisões inclusas</p>
+                        </div>
+                        {/* Estado 3: Lançamento */}
+                        <div className={`absolute inset-0 p-5 sm:p-6 transition-all duration-500 ${activeStep === 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}>
+                          <div className="flex items-center gap-3 mb-5">
+                            <span className="relative flex h-3 w-3">
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400" />
+                            </span>
+                            <p className="font-sans text-base text-offwhite font-light">Seu site está <span className="text-emerald-300 font-medium">no ar</span>, rápido no celular e pronto pro Google.</p>
+                          </div>
+                          <div className="space-y-3">
+                            {['Publicado e otimizado para buscas', 'Pronto para receber contatos no WhatsApp', 'Suporte pós-lançamento: 30 dias inclusos'].map((line) => (
+                              <div key={line} className="flex items-center gap-3 rounded-sm border border-emerald-400/20 bg-emerald-400/[0.05] px-4 py-3">
+                                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                                <span className="font-sans text-sm text-offwhite/90 font-light">{line}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-2 border-t border-white/10 px-4 py-3">
+                        {PROCESS_STEPS.map((s, i) => (
+                          <span key={s.step} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= activeStep ? 'bg-cyan-300' : 'bg-white/15'}`} />
+                        ))}
+                        <span className="ml-2 font-mono text-[11px] text-muted">{activeStep + 1}/3</span>
+                      </div>
                     </div>
                   </div>
-                ))}
+                </div>
+
+                {/* Textos que rolam à esquerda */}
+                <div className="lg:order-1">
+                  {PROCESS_STEPS.map((item, i) => (
+                    <div
+                      key={item.step}
+                      ref={(el) => { stepRefs.current[i] = el; }}
+                      data-step-index={i}
+                      className={`flex min-h-[52vh] lg:min-h-[72vh] flex-col justify-center py-8 transition-opacity duration-500 ${activeStep === i ? 'opacity-100' : 'opacity-35'}`}
+                    >
+                      <span className="font-mono text-xs tracking-[0.18em] text-cyan-300 block mb-3">
+                        ETAPA {item.step}
+                      </span>
+                      <h3 className="font-serif text-2xl sm:text-3xl text-offwhite font-normal mb-3">
+                        {item.title}
+                      </h3>
+                      <p className="font-sans text-sm sm:text-base leading-relaxed text-offwhite/80 font-light max-w-md">
+                        {item.description}
+                      </p>
+                      <div className="mt-5 space-y-1">
+                        <p className="font-sans text-sm text-offwhite/75">{item.deliverable}</p>
+                        <p className="font-mono text-xs text-amber-300/90">{item.deadline}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {/* Diferenciais */}
