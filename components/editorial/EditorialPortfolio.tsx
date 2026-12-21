@@ -729,10 +729,9 @@ export const EditorialPortfolio: React.FC = () => {
               />
 
               {/* Processo sticky: texto à esquerda, interface à direita trocando com a rolagem */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 mb-12">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 mb-12 items-start">
                 {/* Interface fixa (sticky) */}
-                <div className="lg:order-2">
-                  <div className="sticky top-20 lg:top-28">
+                <div className="lg:order-2 sticky top-20 lg:top-28 self-start w-full">
                     <div className="relative rounded-md border border-cyan-300/25 bg-black/60 backdrop-blur-[2px] overflow-hidden shadow-2xl shadow-black/60">
                       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
                         <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
@@ -799,7 +798,6 @@ export const EditorialPortfolio: React.FC = () => {
                         <span className="ml-2 font-mono text-[11px] text-muted">{activeStep + 1}/3</span>
                       </div>
                     </div>
-                  </div>
                 </div>
 
                 {/* Textos que rolam à esquerda */}
