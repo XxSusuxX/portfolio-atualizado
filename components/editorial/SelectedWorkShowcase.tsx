@@ -53,12 +53,13 @@ const FEATURED_PROJECTS: ProjectCardData[] = [
   {
     id: 'brasa-burger',
     title: 'Brasa Burger',
-    tag: 'DELIVERY • SISTEMA DE CARDÁPIO ONLINE COM ADMIN E ESTOQUE',
+    tag: 'DELIVERY • CARDÁPIO ONLINE COM PIXEL DA META, CASHBACK E COZINHA KDS',
     description:
-      'Hamburgueria que recebe pedido por foto de cardápio no WhatsApp perde venda na demora e no erro. Criei um sistema completo de cardápio online: o cliente monta o pedido com adicionais, aplica cupom, escolhe entrega ou retirada e acompanha o status — e o lojista controla pedidos, produtos, estoque, cupons e relatórios numa área administrativa própria.',
+      'Hamburgueria que recebe pedido por foto de cardápio no WhatsApp perde venda na demora, no erro e sem saber de onde veio o cliente. Criei um sistema completo de delivery: cardápio com cashback e oferta do dia, rastreamento de anúncios com Pixel da Meta mostrando de qual campanha veio cada pedido, cozinha KDS, entregadores, estoque com custo e margem, caixa do turno e relatórios por canal e origem.',
     highlights: [
-      'Pedido com código e acompanhamento pelo cliente',
-      'Admin com pedidos, estoque, cupons e relatórios',
+      'Pixel da Meta: funil completo e origem de cada pedido',
+      'Cashback, recuperação de carrinho e venda sugestiva',
+      'KDS, PDV, entregadores, CMV e caixa do turno',
       'Projeto demonstrativo — empresa fictícia, dados de exemplo',
     ],
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
