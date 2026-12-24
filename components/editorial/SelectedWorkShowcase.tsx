@@ -85,7 +85,7 @@ const FEATURED_PROJECTS: ProjectCardData[] = [
     ],
     tags: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     image:
-      'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1629909614456-6b1c5c94cecc?auto=format&fit=crop&w=1200&q=80',
     imageAlt: 'Vitta Odontologia — sistema de agendamento e gestão para clínica',
     demoUrl: 'https://vitta-odontologia-demo-ecru.vercel.app/',
     demoLabel: 'Ver demo',
@@ -146,7 +146,7 @@ export const SelectedWorkShowcase: React.FC = () => {
         {FEATURED_PROJECTS.map((project) => (
           <article
             key={project.id}
-            className="work-card group min-w-0 flex flex-col justify-between border border-white/10 hover:border-white/25 transition-colors duration-300 rounded-md overflow-hidden bg-black/50 backdrop-blur-[2px]"
+            className="work-card group relative min-w-0 flex flex-col justify-between border border-white/10 hover:border-amber-300/50 hover:-translate-y-0.5 hover:shadow-[0_12px_40px_rgba(0,0,0,0.45)] focus-within:border-amber-300/70 focus-within:ring-2 focus-within:ring-amber-300/60 transition-all duration-300 rounded-md overflow-hidden bg-black/50 backdrop-blur-[2px] cursor-pointer"
           >
             {/* Top Real Project Thumbnail */}
             <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-obsidian">
@@ -184,7 +184,7 @@ export const SelectedWorkShowcase: React.FC = () => {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${project.title} — ${project.secondaryLabel || 'Página de vendas'}`}
-                    className="absolute bottom-3 right-3 z-10 flex items-center gap-2 px-2 py-1 rounded-sm bg-black/80 hover:bg-black/95 border border-white/15 hover:border-amber-300/50 backdrop-blur-md transition-colors"
+                    className="absolute bottom-3 right-3 z-20 flex items-center gap-2 px-2 py-1 rounded-sm bg-black/80 hover:bg-black/95 border border-white/15 hover:border-amber-300/50 backdrop-blur-md transition-colors"
                   >
                     <img
                       src={project.secondaryImage}
@@ -219,7 +219,19 @@ export const SelectedWorkShowcase: React.FC = () => {
                 </span>
 
                 <h3 className="font-serif text-xl sm:text-2xl text-offwhite font-normal tracking-tight">
-                  {project.title}
+                  {project.demoUrl ? (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Ver demo de ${project.title}`}
+                      className="after:absolute after:inset-0 after:z-[1] focus:outline-none group-hover:text-amber-100 transition-colors"
+                    >
+                      {project.title}
+                    </a>
+                  ) : (
+                    project.title
+                  )}
                 </h3>
 
                 <p className="mt-2.5 font-sans text-sm text-offwhite/80 leading-relaxed font-light">
@@ -257,14 +269,14 @@ export const SelectedWorkShowcase: React.FC = () => {
               </div>
 
               {/* Card Actions */}
-              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5 pointer-events-none">
                 <div className="flex flex-wrap items-center gap-2">
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite transition-all"
+                      className="relative z-10 pointer-events-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite transition-all"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>{project.demoLabel || 'Ver demo'}</span>
@@ -275,7 +287,7 @@ export const SelectedWorkShowcase: React.FC = () => {
                       href={project.secondaryUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite transition-all"
+                      className="relative z-10 pointer-events-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite transition-all"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       <span>{project.secondaryLabel || 'Página de vendas'}</span>
@@ -286,7 +298,7 @@ export const SelectedWorkShowcase: React.FC = () => {
                       href={project.repoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite/85 transition-all"
+                      className="relative z-10 pointer-events-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite/85 transition-all"
                     >
                       <Github className="w-3.5 h-3.5" />
                       <span>Repositório</span>
@@ -298,7 +310,7 @@ export const SelectedWorkShowcase: React.FC = () => {
                   href={buildWhatsAppLink(project.whatsappText)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-sm bg-amber-300 hover:bg-amber-200 active:scale-[0.985] text-obsidian font-mono text-[11px] font-semibold transition-all w-full sm:w-auto"
+                  className="relative z-10 pointer-events-auto inline-flex items-center justify-center gap-2 px-3.5 py-2.5 sm:py-2 rounded-sm bg-amber-300 hover:bg-amber-200 active:scale-[0.985] text-obsidian font-mono text-[11px] font-semibold transition-all w-full sm:w-auto"
                 >
                   <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{project.whatsappLabel}</span>
