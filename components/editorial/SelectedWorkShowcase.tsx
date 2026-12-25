@@ -21,6 +21,7 @@ export interface ProjectCardData {
   secondaryUrl?: string;
   demoUrl?: string;
   demoLabel?: string;
+  demoAriaLabel?: string;
   repoUrl?: string;
   whatsappText: string;
   whatsappLabel: string;
@@ -94,23 +95,28 @@ const FEATURED_PROJECTS: ProjectCardData[] = [
     whatsappLabel: 'Quero um assim para meu negócio',
   },
   {
-    id: 'rsam-b2b',
-    title: 'RSAM B2B',
-    tag: 'MARKETPLACE B2B • ATACADO COM CLUBE DE BENEFÍCIOS',
+    id: 'navory',
+    title: 'Navory',
+    tag: 'BARBEARIA & SALÃO • SISTEMA DE AGENDAMENTO ONLINE',
     description:
-      'Comprador PJ perde tempo e margem negociando lote a lote com distribuidores. Criei um marketplace atacadista que conecta indústrias e produtores brasileiros a supermercados, empórios e distribuidores: catálogo com preço de atacado, radar de lotes de fábrica exclusivos para membros e o Clube RSAM Pro, assinatura com frete grátis e descontos progressivos para quem compra toda semana.',
+      'Barbearia e salão que agenda só pelo WhatsApp e pelo caderno perde cliente fora do horário e vive com a agenda bagunçada. Em parceria de venda e implementação do Navory, eu configuro agenda, serviços e profissionais, treino a equipe e deixo o negócio recebendo agendamento online pela página própria, com confirmação e lembretes automáticos no WhatsApp.',
     highlights: [
-      'Radar de lotes de fábrica com preço Pro exclusivo',
-      'Clube de assinatura com frete grátis e desconto em caixa master',
-      'Catálogo B2B por categoria, do empório à limpeza profissional',
+      'Agendamento online com página própria do negócio',
+      'Confirmação e lembretes automáticos no WhatsApp',
+      'Clientes, serviços e financeiro em um só sistema',
+      'Implementação e treinamento feitos por mim, teste grátis de 7 dias',
     ],
-    tags: ['Next.js', 'Tailwind CSS', 'TypeScript'],
-    image: '/projects/rsam-b2b.jpg',
-    fallbackImage: '/projects/rsam-b2b.png',
-    demoUrl: 'https://marketplace-beta-rsam.vercel.app/',
-    demoLabel: 'Ver demo',
+    tags: ['Agendamento online', 'WhatsApp', 'Financeiro'],
+    image:
+      'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80',
+    imageAlt: 'Navory — sistema de agendamento online para barbearia e salão',
+    secondaryLabel: '@navorybarber',
+    secondaryUrl: 'https://www.instagram.com/navorybarber/',
+    demoUrl: 'https://navory.cloud/',
+    demoLabel: 'Conhecer o Navory',
+    demoAriaLabel: 'Conhecer o Navory, sistema de agendamento para barbearia e salão',
     whatsappText:
-      'Olá, Gabriel! Vi o marketplace RSAM B2B no seu portfólio e quero um assim para meu negócio.',
+      'Olá, Gabriel! Tenho uma barbearia/salão, vi o Navory no seu portfólio e quero conhecer com a sua implementação.',
     whatsappLabel: 'Quero um assim para meu negócio',
   },
 ];
@@ -224,7 +230,7 @@ export const SelectedWorkShowcase: React.FC = () => {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Ver demo de ${project.title}`}
+                      aria-label={project.demoAriaLabel || `Ver demo de ${project.title}`}
                       className="after:absolute after:inset-0 after:z-[1] focus:outline-none group-hover:text-amber-100 transition-colors"
                     >
                       {project.title}
