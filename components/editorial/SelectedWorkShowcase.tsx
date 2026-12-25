@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ArrowUpRight, ExternalLink, Github, MessageCircle, Code2 } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Instagram, MessageCircle, Code2 } from 'lucide-react';
 import { PROFILE_DATA } from '@/data/portfolioData';
 
 export interface ProjectCardData {
@@ -19,6 +19,7 @@ export interface ProjectCardData {
   secondaryImage?: string;
   secondaryLabel?: string;
   secondaryUrl?: string;
+  secondaryKind?: 'instagram';
   demoUrl?: string;
   demoLabel?: string;
   demoAriaLabel?: string;
@@ -112,6 +113,7 @@ const FEATURED_PROJECTS: ProjectCardData[] = [
     imageAlt: 'Navory — sistema de agendamento online para barbearia e salão',
     secondaryLabel: '@navorybarber',
     secondaryUrl: 'https://www.instagram.com/navorybarber/',
+    secondaryKind: 'instagram',
     demoUrl: 'https://navory.cloud/',
     demoLabel: 'Conhecer o Navory',
     demoAriaLabel: 'Conhecer o Navory, sistema de agendamento para barbearia e salão',
@@ -288,17 +290,31 @@ export const SelectedWorkShowcase: React.FC = () => {
                       <span>{project.demoLabel || 'Ver demo'}</span>
                     </a>
                   )}
-                  {project.secondaryUrl && (
-                    <a
-                      href={project.secondaryUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="relative z-10 pointer-events-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite transition-all"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>{project.secondaryLabel || 'Página de vendas'}</span>
-                    </a>
-                  )}
+                  {project.secondaryUrl &&
+                    (project.secondaryKind === 'instagram' ? (
+                      <a
+                        href={project.secondaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Instagram de ${project.title}: ${project.secondaryLabel || ''}`}
+                        className="group/instagram relative z-10 pointer-events-auto inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full border border-white/15 hover:border-pink-400/60 active:scale-[0.98] bg-white/[0.03] hover:bg-gradient-to-r hover:from-amber-500/15 hover:via-pink-500/15 hover:to-purple-500/15 hover:shadow-[0_0_18px_rgba(236,72,153,0.25)] font-mono text-[11px] text-offwhite transition-all"
+                      >
+                        <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 text-white shadow-sm transition-transform duration-300 group-hover/instagram:scale-110 group-hover/instagram:-rotate-6">
+                          <Instagram className="w-3.5 h-3.5" strokeWidth={2.2} />
+                        </span>
+                        <span>{project.secondaryLabel}</span>
+                      </a>
+                    ) : (
+                      <a
+                        href={project.secondaryUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="relative z-10 pointer-events-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.98] bg-white/[0.03] font-mono text-[11px] text-offwhite transition-all"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>{project.secondaryLabel || 'Página de vendas'}</span>
+                      </a>
+                    ))}
                   {project.repoUrl && (
                     <a
                       href={project.repoUrl}
