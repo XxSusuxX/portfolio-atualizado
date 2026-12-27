@@ -160,29 +160,81 @@ const ProcessSlideContent: React.FC<{ index: number }> = ({ index }) => {
   );
 };
 
-// Slide completo de uma etapa (janela + conteúdo + barrinhas), em fluxo normal.
-// Usado no mobile, onde cada etapa aparece uma de cada vez: slide, depois texto.
-const ProcessSlidePanel: React.FC<{ index: number }> = ({ index }) => (
-  <div className="relative rounded-md border border-cyan-300/25 bg-[#0a0f18] overflow-hidden shadow-2xl shadow-black/60">
-    <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-      <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
-      <span className="w-2.5 h-2.5 rounded-full bg-amber-300/80" />
-      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
-      <span className="ml-3 font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
-        {PROCESS_WINDOW_TITLES[index]}
-      </span>
-    </div>
-    <div className="p-5 sm:p-6">
-      <ProcessSlideContent index={index} />
-    </div>
-    <div className="relative z-10 flex items-center gap-2 border-t border-white/10 bg-[#0a0f18] px-4 py-3.5">
-      {PROCESS_STEPS.map((s, i) => (
-        <span key={s.step} className={`h-1 flex-1 rounded-full ${i <= index ? 'bg-cyan-300' : 'bg-white/15'}`} />
-      ))}
-      <span className="ml-2 font-mono text-[11px] text-muted">{index + 1}/3</span>
-    </div>
-  </div>
-);
+// Card mobile único por etapa (<lg): junta slide + texto sem duplicar
+// entregável/prazo. Desktop usa ProcessSlideContent no painel sticky.
+const ProcessMobileCard: React.FC<{ index: number }> = ({ index }) => {
+  const item = PROCESS_STEPS[index];
+  return (
+    <article className="editorial-reveal relative overflow-hidden rounded-md border border-cyan-300/25 bg-[#0a0f18] shadow-2xl shadow-black/60">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
+        <span className="font-mono text-[11px] tracking-[0.18em] uppercase text-cyan-300">
+          Etapa {item.step}
+        </span>
+        <span className="hidden min-[420px]:block font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
+          {PROCESS_WINDOW_TITLES[index]}
+        </span>
+        <span className="font-mono text-[11px] text-muted">{index + 1}/3</span>
+      </div>
+
+      <div className="px-5 py-5">
+        <h3 className="font-serif text-2xl leading-tight text-offwhite font-normal mb-2">
+          {item.title}
+        </h3>
+        <p className="font-sans text-sm leading-relaxed text-offwhite/80 font-light mb-4">
+          {item.description}
+        </p>
+
+        {index === 0 && (
+          <ul className="space-y-2">
+            {['Objetivo e público definidos', 'Escopo e preço fechados no briefing', 'Prazo combinado antes de começar'].map((line) => (
+              <li key={line} className="flex items-center gap-2.5 font-sans text-sm text-offwhite/90 font-light">
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                {line}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {index === 1 && (
+          <div className="rounded-sm border border-white/10 bg-white/[0.03] p-3.5" aria-hidden="true">
+            <div className="h-2.5 w-2/3 rounded bg-amber-300/70 mb-2.5" />
+            <div className="h-1.5 w-full rounded bg-white/20 mb-1.5" />
+            <div className="h-1.5 w-5/6 rounded bg-white/15 mb-3" />
+            <div className="grid grid-cols-3 gap-2 mb-3">
+              <div className="h-10 rounded-sm bg-cyan-300/15 border border-cyan-300/25" />
+              <div className="h-10 rounded-sm bg-emerald-400/15 border border-emerald-400/25" />
+              <div className="h-10 rounded-sm bg-amber-300/15 border border-amber-300/25" />
+            </div>
+            <div className="h-8 w-36 rounded-sm bg-amber-300 flex items-center justify-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-obsidian">
+              Botão WhatsApp
+            </div>
+          </div>
+        )}
+
+        {index === 2 && (
+          <ul className="space-y-2">
+            {['Publicado e otimizado para buscas', 'Pronto para receber contatos no WhatsApp'].map((line) => (
+              <li key={line} className="flex items-center gap-2.5 font-sans text-sm text-offwhite/90 font-light">
+                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                {line}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="border-t border-white/10 bg-[#0d1420] px-5 py-4">
+        <p className="font-sans text-sm text-offwhite/85">{item.deliverable}</p>
+        <p className="mt-1 font-mono text-xs text-amber-300/90">{item.deadline}</p>
+        <div className="mt-3.5 flex items-center gap-2" aria-hidden="true">
+          {PROCESS_STEPS.map((s, i) => (
+            <span key={s.step} className={`h-1 flex-1 rounded-full ${i <= index ? 'bg-cyan-300' : 'bg-white/15'}`} />
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+};
 
 const VALUE_INCLUDES = [
   {
@@ -890,29 +942,12 @@ export const EditorialPortfolio: React.FC = () => {
                 className="font-serif text-[clamp(1.9rem,4.2vw,3.25rem)] leading-[1.12] text-offwhite mb-8 font-normal"
               />
 
-              {/* Processo mobile (<lg): um conteúdo de cada vez, em fluxo normal —
-                  primeiro o slide da etapa, depois o texto. Sem sticky competindo. */}
+              {/* Processo mobile (<lg): um card compacto por etapa, sem
+                  duplicar slide e texto. Sem sticky, fluxo normal. */}
               <div className="relative isolate lg:hidden mb-12 rounded-md border border-white/10 bg-[#05070c] p-4 sm:p-6 shadow-2xl shadow-black/50">
-                <div className="flex flex-col gap-12">
+                <div className="flex flex-col gap-5">
                   {PROCESS_STEPS.map((item, i) => (
-                    <div key={item.step} className="editorial-reveal flex flex-col gap-4">
-                      <ProcessSlidePanel index={i} />
-                      <article className="rounded-md border border-cyan-300/35 bg-[#0d1420] px-5 py-6 sm:px-7">
-                        <span className="font-mono text-xs tracking-[0.18em] text-cyan-300 block mb-3">
-                          ETAPA {item.step}
-                        </span>
-                        <h3 className="font-serif text-2xl sm:text-3xl text-offwhite font-normal mb-3">
-                          {item.title}
-                        </h3>
-                        <p className="font-sans text-sm sm:text-base leading-relaxed text-offwhite/80 font-light">
-                          {item.description}
-                        </p>
-                        <div className="mt-5 space-y-1">
-                          <p className="font-sans text-sm text-offwhite/75">{item.deliverable}</p>
-                          <p className="font-mono text-xs text-amber-300/90">{item.deadline}</p>
-                        </div>
-                      </article>
-                    </div>
+                    <ProcessMobileCard key={item.step} index={i} />
                   ))}
                 </div>
               </div>
