@@ -226,11 +226,11 @@ export const EditorialPortfolio: React.FC = () => {
   const [activeStep, setActiveStep] = useState(0);
   const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  // Formulário simples de contato (envio via WhatsApp ou E-mail sem backend)
+  // Formulário de contato: e-mail automático via FormSubmit (sem abrir o app de e-mail)
   const [leadName, setLeadName] = useState('');
-  const [leadWhatsapp, setLeadWhatsapp] = useState('');
-  const [leadType, setLeadType] = useState('Landing Page');
+  const [leadEmail, setLeadEmail] = useState('');
   const [leadMessage, setLeadMessage] = useState('');
+  const [emailStatus, setEmailStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -380,27 +380,34 @@ export const EditorialPortfolio: React.FC = () => {
     }
   };
 
-  const buildFormMessage = () => {
-    const nome = leadName.trim() || 'Não informado';
-    const whats = leadWhatsapp.trim() || 'Não informado';
-    const msg = leadMessage.trim() || 'Gostaria de solicitar um orçamento.';
-    return `Olá, Gabriel! Meu nome é ${nome} (WhatsApp: ${whats}). Tipo de projeto: ${leadType}. Mensagem: ${msg}`;
-  };
-
-  const handleSendWhatsApp = (e: React.FormEvent) => {
+  const handleSendEmailForm = async (e: React.FormEvent) => {
     e.preventDefault();
-    const url = `${PROFILE_DATA.whatsappBaseUrl}?text=${encodeURIComponent(
-      buildFormMessage()
-    )}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleSendEmail = () => {
-    const subject = `Orçamento pelo portfólio — ${leadType}`;
-    const body = buildFormMessage();
-    window.location.href = `mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    if (emailStatus === 'sending') return;
+    setEmailStatus('sending');
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/gabriel.hneus@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: leadName.trim(),
+          email: leadEmail.trim(),
+          message: leadMessage.trim(),
+          _subject: `Contato pelo portfólio — ${leadName.trim()}`,
+          _template: 'table',
+        }),
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && data.success === false)) {
+        throw new Error('Falha no envio');
+      }
+      setEmailStatus('sent');
+      setLeadMessage('');
+    } catch {
+      setEmailStatus('error');
+    }
   };
 
   return (
@@ -1013,37 +1020,14 @@ export const EditorialPortfolio: React.FC = () => {
               />
 
               <p className="font-sans text-sm sm:text-base leading-relaxed text-offwhite/85 font-light mb-8 max-w-2xl">
-                Chame direto no WhatsApp ou preencha os dados abaixo para enviar sua ideia por
-                WhatsApp ou e-mail.
+                Envie sua mensagem por e-mail no formulário abaixo — ela cai direto na minha
+                caixa de entrada, sem abrir nenhum aplicativo. Se preferir conversar agora, o
+                WhatsApp continua logo depois do formulário.
               </p>
 
-              {/* CTA Principal WhatsApp + E-mail */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-8 pb-8 border-b border-white/10">
-                <a
-                  href={PROFILE_DATA.whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-sm bg-amber-300 hover:bg-amber-200 text-obsidian font-mono text-xs font-semibold tracking-[0.12em] uppercase transition-colors w-full sm:w-auto"
-                >
-                  <MessageCircle className="w-4 h-4 shrink-0" />
-                  <span>Falar no WhatsApp agora</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
-                </a>
-
-                <a
-                  href={`mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
-                    'Orçamento — Portfólio Gabriel Suenaga'
-                  )}`}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-sm border border-white/20 hover:border-amber-300/60 text-offwhite font-mono text-xs tracking-[0.12em] uppercase transition-colors w-full sm:w-auto"
-                >
-                  <Mail className="w-4 h-4 shrink-0" />
-                  <span>Enviar e-mail</span>
-                </a>
-              </div>
-
-              {/* Formulário simples (Nome, WhatsApp, Tipo de projeto, Mensagem) */}
-              <form onSubmit={handleSendWhatsApp} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {/* Primeira ação do contato: formulário de e-mail (envio automático) */}
+              <form onSubmit={handleSendEmailForm} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="lead-name"
@@ -1064,41 +1048,23 @@ export const EditorialPortfolio: React.FC = () => {
 
                   <div>
                     <label
-                      htmlFor="lead-whats"
+                      htmlFor="lead-email"
                       className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
                     >
-                      WhatsApp
+                      Seu e-mail
                     </label>
                     <input
-                      id="lead-whats"
-                      type="tel"
+                      id="lead-email"
+                      type="email"
                       required
-                      value={leadWhatsapp}
-                      onChange={(e) => setLeadWhatsapp(e.target.value)}
-                      placeholder="(44) 99999-9999"
+                      autoComplete="email"
+                      value={leadEmail}
+                      onChange={(e) => setLeadEmail(e.target.value)}
+                      placeholder="voce@empresa.com.br"
                       className="w-full px-3.5 py-2.5 rounded-sm bg-obsidian/90 border border-white/15 focus:border-amber-300 focus:outline-none text-base sm:text-sm text-offwhite placeholder:text-muted/60"
                     />
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="lead-type"
-                      className="block font-mono text-[11px] uppercase tracking-wider text-muted mb-1.5"
-                    >
-                      Tipo de projeto
-                    </label>
-                    <select
-                      id="lead-type"
-                      value={leadType}
-                      onChange={(e) => setLeadType(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-sm bg-obsidian/90 border border-white/15 focus:border-amber-300 focus:outline-none text-base sm:text-sm text-offwhite"
-                    >
-                      <option value="Landing Page">Landing Page</option>
-                      <option value="Site Institucional">Site Institucional</option>
-                      <option value="Sistema sob medida / SaaS">Sistema sob medida / SaaS</option>
-                      <option value="Automação com IA">Automação com IA</option>
-                    </select>
-                  </div>
                 </div>
 
                 <div>
@@ -1110,7 +1076,8 @@ export const EditorialPortfolio: React.FC = () => {
                   </label>
                   <textarea
                     id="lead-message"
-                    rows={3}
+                    rows={4}
+                    required
                     value={leadMessage}
                     onChange={(e) => setLeadMessage(e.target.value)}
                     placeholder="Conte brevemente o que seu negócio precisa..."
@@ -1121,22 +1088,44 @@ export const EditorialPortfolio: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-white/10 hover:bg-amber-300 hover:text-obsidian active:scale-[0.985] border border-white/15 font-mono text-xs uppercase tracking-[0.12em] transition-all w-full sm:w-auto min-h-[44px]"
+                    disabled={emailStatus === 'sending'}
+                    className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-sm bg-amber-300 hover:bg-amber-200 disabled:opacity-60 disabled:cursor-wait text-obsidian font-mono text-xs font-semibold tracking-[0.12em] uppercase transition-colors w-full sm:w-auto min-h-[44px]"
                   >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>Enviar pelo WhatsApp</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleSendEmail}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border border-white/15 hover:border-white/35 active:scale-[0.985] font-mono text-xs uppercase tracking-[0.12em] text-offwhite/85 transition-all w-full sm:w-auto min-h-[44px]"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>Enviar por e-mail</span>
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span>{emailStatus === 'sending' ? 'Enviando...' : 'Enviar e-mail'}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" />
                   </button>
                 </div>
+
+                {emailStatus === 'sent' && (
+                  <p role="status" className="font-sans text-sm text-emerald-300">
+                    Mensagem enviada! Recebi seu e-mail e respondo em breve.
+                  </p>
+                )}
+                {emailStatus === 'error' && (
+                  <p role="alert" className="font-sans text-sm text-red-300">
+                    Não consegui enviar agora. Tente de novo em instantes ou fale comigo pelo
+                    WhatsApp logo abaixo.
+                  </p>
+                )}
               </form>
+
+              {/* Opção seguinte: WhatsApp */}
+              <div className="mt-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <p className="font-sans text-sm text-offwhite/80 font-light">
+                  Prefere conversar agora?
+                </p>
+                <a
+                  href={PROFILE_DATA.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-sm border border-white/20 hover:border-amber-300/60 text-offwhite font-mono text-xs tracking-[0.12em] uppercase transition-colors w-full sm:w-auto"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" />
+                  <span>Falar no WhatsApp agora</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
             </div>
 
             {/* Rodapé — sem opacity-0 para estar sempre alcançável e visível */}
