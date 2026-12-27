@@ -10,7 +10,9 @@ import {
   Check,
   ChevronDown,
   Compass,
+  Github,
   Layers,
+  Linkedin,
   Mail,
   MessageCircle,
   Quote,
@@ -1223,38 +1225,36 @@ export const EditorialPortfolio: React.FC = () => {
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs tracking-[0.14em] uppercase text-muted">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 font-mono text-xs tracking-[0.14em] uppercase text-muted">
                 <a
                   href={PROFILE_DATA.githubUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-offwhite transition-colors"
+                  aria-label="GitHub de Gabriel Suenaga"
+                  className="inline-flex items-center gap-2 py-2 hover:text-offwhite transition-colors"
                 >
-                  GitHub
+                  <Github className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>GitHub</span>
                 </a>
                 <a
                   href={PROFILE_DATA.linkedinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-offwhite transition-colors"
+                  aria-label="LinkedIn de Gabriel Suenaga"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#0a66c2]/70 bg-[#0a66c2]/15 px-4 py-2 text-[13px] font-bold text-sky-200 shadow-[0_0_18px_rgba(10,102,194,0.25)] transition-colors hover:border-amber-300/70 hover:bg-[#0a66c2]/25 hover:text-white"
                 >
-                  LinkedIn
+                  <Linkedin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>LinkedIn</span>
                 </a>
                 <a
                   href={`mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
                     'Contato — Portfólio Gabriel Suenaga'
                   )}`}
-                  className="hover:text-offwhite transition-colors"
+                  aria-label="Enviar e-mail para Gabriel Suenaga"
+                  className="inline-flex items-center gap-2 py-2 hover:text-offwhite transition-colors"
                 >
-                  Email
-                </a>
-                <a
-                  href={PROFILE_DATA.cvUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-amber-300 hover:underline"
-                >
-                  Currículo (PDF)
+                  <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Email</span>
                 </a>
               </div>
             </footer>
