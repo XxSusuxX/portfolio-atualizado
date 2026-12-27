@@ -385,7 +385,7 @@ export const EditorialPortfolio: React.FC = () => {
     if (emailStatus === 'sending') return;
     setEmailStatus('sending');
     try {
-      const response = await fetch('https://formsubmit.co/ajax/gabriel.hneus@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/lukaodogame@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
