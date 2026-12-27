@@ -762,9 +762,9 @@ export const EditorialPortfolio: React.FC = () => {
                           {activeStep === 2 && 'no ar — lançamento'}
                         </span>
                       </div>
-                      <div className="relative h-[272px] sm:h-[340px]">
+                      <div className="relative h-[376px] sm:h-[340px] overflow-hidden">
                         {/* Estado 1: Briefing */}
-                        <div className={`absolute inset-0 p-5 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 0 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
+                        <div className={`absolute inset-0 p-5 pb-10 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 0 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
                           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300 mb-4">O que o seu negócio precisa?</p>
                           <div className="space-y-3">
                             {['Objetivo e público definidos', 'Escopo e preço fechados no briefing', 'Prazo combinado antes de começar'].map((line, i) => (
@@ -777,7 +777,7 @@ export const EditorialPortfolio: React.FC = () => {
                           <p className="mt-5 font-mono text-xs text-amber-300/90">Entregável: resumo do escopo aprovado • Prazo: 1 dia</p>
                         </div>
                         {/* Estado 2: Construção */}
-                        <div className={`absolute inset-0 p-5 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 1 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
+                        <div className={`absolute inset-0 p-5 pb-10 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 1 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
                           <div className="rounded-sm border border-white/10 bg-white/[0.03] p-4">
                             <div className="h-3 w-2/3 rounded bg-amber-300/70 mb-3" />
                             <div className="h-2 w-full rounded bg-white/20 mb-2" />
@@ -792,7 +792,7 @@ export const EditorialPortfolio: React.FC = () => {
                           <p className="mt-4 font-mono text-xs text-amber-300/90">Acompanhamento direto • 2 revisões inclusas</p>
                         </div>
                         {/* Estado 3: Lançamento */}
-                        <div className={`absolute inset-0 p-5 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 2 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
+                        <div className={`absolute inset-0 p-5 pb-10 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 2 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
                           <div className="flex items-center gap-3 mb-5">
                             <span className="relative flex h-3 w-3">
                               <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
@@ -810,7 +810,7 @@ export const EditorialPortfolio: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 border-t border-white/10 px-4 py-3">
+                      <div className="relative z-10 flex items-center gap-2 border-t border-white/10 bg-[#0a0f18] px-4 py-3.5">
                         {PROCESS_STEPS.map((s, i) => (
                           <span key={s.step} className={`h-1 flex-1 rounded-full transition-all duration-700 ease-out motion-reduce:transition-none ${i <= activeStep ? 'bg-cyan-300' : 'bg-white/15'}`} />
                         ))}
