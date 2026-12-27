@@ -97,6 +97,93 @@ const PROCESS_STEPS = [
   },
 ];
 
+
+const PROCESS_WINDOW_TITLES = [
+  'briefing — escopo aprovado',
+  'construção — design & código',
+  'no ar — lançamento',
+];
+
+const ProcessSlideContent: React.FC<{ index: number }> = ({ index }) => {
+  if (index === 0) {
+    return (
+      <>
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300 mb-4">O que o seu negócio precisa?</p>
+        <div className="space-y-3">
+          {['Objetivo e público definidos', 'Escopo e preço fechados no briefing', 'Prazo combinado antes de começar'].map((line, i) => (
+            <div key={line} className="flex items-center gap-3 rounded-sm border border-white/10 bg-white/[0.04] px-4 py-3" style={{ transitionDelay: `${i * 90}ms` }}>
+              <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+              <span className="font-sans text-sm text-offwhite/90 font-light">{line}</span>
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 font-mono text-xs text-amber-300/90">Entregável: resumo do escopo aprovado • Prazo: 1 dia</p>
+      </>
+    );
+  }
+  if (index === 1) {
+    return (
+      <>
+        <div className="rounded-sm border border-white/10 bg-white/[0.03] p-4">
+          <div className="h-3 w-2/3 rounded bg-amber-300/70 mb-3" />
+          <div className="h-2 w-full rounded bg-white/20 mb-2" />
+          <div className="h-2 w-5/6 rounded bg-white/15 mb-4" />
+          <div className="grid grid-cols-3 gap-2 mb-4">
+            <div className="h-14 rounded-sm bg-cyan-300/15 border border-cyan-300/25" />
+            <div className="h-14 rounded-sm bg-emerald-400/15 border border-emerald-400/25" />
+            <div className="h-14 rounded-sm bg-amber-300/15 border border-amber-300/25" />
+          </div>
+          <div className="h-9 w-40 rounded-sm bg-amber-300 flex items-center justify-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-obsidian">Botão WhatsApp</div>
+        </div>
+        <p className="mt-4 font-mono text-xs text-amber-300/90">Acompanhamento direto • 2 revisões inclusas</p>
+      </>
+    );
+  }
+  return (
+    <>
+      <div className="flex items-center gap-3 mb-5">
+        <span className="relative flex h-3 w-3">
+          <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+          <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400" />
+        </span>
+        <p className="font-sans text-base text-offwhite font-light">Seu site está <span className="text-emerald-300 font-medium">no ar</span>, rápido no celular e pronto pro Google.</p>
+      </div>
+      <div className="space-y-3">
+        {['Publicado e otimizado para buscas', 'Pronto para receber contatos no WhatsApp', 'Suporte pós-lançamento: 30 dias inclusos'].map((line) => (
+          <div key={line} className="flex items-center gap-3 rounded-sm border border-emerald-400/20 bg-emerald-400/[0.05] px-4 py-3">
+            <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span className="font-sans text-sm text-offwhite/90 font-light">{line}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+};
+
+// Slide completo de uma etapa (janela + conteúdo + barrinhas), em fluxo normal.
+// Usado no mobile, onde cada etapa aparece uma de cada vez: slide, depois texto.
+const ProcessSlidePanel: React.FC<{ index: number }> = ({ index }) => (
+  <div className="relative rounded-md border border-cyan-300/25 bg-[#0a0f18] overflow-hidden shadow-2xl shadow-black/60">
+    <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+      <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
+      <span className="w-2.5 h-2.5 rounded-full bg-amber-300/80" />
+      <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+      <span className="ml-3 font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
+        {PROCESS_WINDOW_TITLES[index]}
+      </span>
+    </div>
+    <div className="p-5 sm:p-6">
+      <ProcessSlideContent index={index} />
+    </div>
+    <div className="relative z-10 flex items-center gap-2 border-t border-white/10 bg-[#0a0f18] px-4 py-3.5">
+      {PROCESS_STEPS.map((s, i) => (
+        <span key={s.step} className={`h-1 flex-1 rounded-full ${i <= index ? 'bg-cyan-300' : 'bg-white/15'}`} />
+      ))}
+      <span className="ml-2 font-mono text-[11px] text-muted">{index + 1}/3</span>
+    </div>
+  </div>
+);
+
 const VALUE_INCLUDES = [
   {
     icon: Zap,
@@ -747,8 +834,35 @@ export const EditorialPortfolio: React.FC = () => {
                 className="font-serif text-[clamp(1.9rem,4.2vw,3.25rem)] leading-[1.12] text-offwhite mb-8 font-normal"
               />
 
-              {/* Processo sticky: texto à esquerda, interface à direita trocando com a rolagem */}
-              <div className="relative isolate grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 mb-12 items-start rounded-md border border-white/10 bg-[#05070c] p-4 sm:p-6 lg:p-8 shadow-2xl shadow-black/50">
+              {/* Processo mobile (<lg): um conteúdo de cada vez, em fluxo normal —
+                  primeiro o slide da etapa, depois o texto. Sem sticky competindo. */}
+              <div className="relative isolate lg:hidden mb-12 rounded-md border border-white/10 bg-[#05070c] p-4 sm:p-6 shadow-2xl shadow-black/50">
+                <div className="flex flex-col gap-12">
+                  {PROCESS_STEPS.map((item, i) => (
+                    <div key={item.step} className="editorial-reveal flex flex-col gap-4">
+                      <ProcessSlidePanel index={i} />
+                      <article className="rounded-md border border-cyan-300/35 bg-[#0d1420] px-5 py-6 sm:px-7">
+                        <span className="font-mono text-xs tracking-[0.18em] text-cyan-300 block mb-3">
+                          ETAPA {item.step}
+                        </span>
+                        <h3 className="font-serif text-2xl sm:text-3xl text-offwhite font-normal mb-3">
+                          {item.title}
+                        </h3>
+                        <p className="font-sans text-sm sm:text-base leading-relaxed text-offwhite/80 font-light">
+                          {item.description}
+                        </p>
+                        <div className="mt-5 space-y-1">
+                          <p className="font-sans text-sm text-offwhite/75">{item.deliverable}</p>
+                          <p className="font-mono text-xs text-amber-300/90">{item.deadline}</p>
+                        </div>
+                      </article>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Processo desktop (lg+): texto à esquerda, interface sticky à direita trocando com a rolagem */}
+              <div className="relative isolate hidden lg:grid lg:grid-cols-2 gap-8 lg:gap-14 mb-12 items-start rounded-md border border-white/10 bg-[#05070c] p-4 sm:p-6 lg:p-8 shadow-2xl shadow-black/50">
                 {/* Interface fixa (sticky) */}
                 <div className="lg:order-2 sticky top-[4.5rem] lg:top-28 self-start w-full z-30 bg-[#05070c] pb-3 lg:pb-0 shadow-[0_18px_30px_rgba(0,0,0,0.85)] lg:shadow-none">
                     <div className="relative rounded-md border border-cyan-300/25 bg-[#0a0f18] overflow-hidden shadow-2xl shadow-black/60">
@@ -765,49 +879,15 @@ export const EditorialPortfolio: React.FC = () => {
                       <div className="relative h-[376px] sm:h-[340px] overflow-hidden">
                         {/* Estado 1: Briefing */}
                         <div className={`absolute inset-0 p-5 pb-10 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 0 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
-                          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300 mb-4">O que o seu negócio precisa?</p>
-                          <div className="space-y-3">
-                            {['Objetivo e público definidos', 'Escopo e preço fechados no briefing', 'Prazo combinado antes de começar'].map((line, i) => (
-                              <div key={line} className="flex items-center gap-3 rounded-sm border border-white/10 bg-white/[0.04] px-4 py-3" style={{ transitionDelay: `${i * 90}ms` }}>
-                                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                                <span className="font-sans text-sm text-offwhite/90 font-light">{line}</span>
-                              </div>
-                            ))}
-                          </div>
-                          <p className="mt-5 font-mono text-xs text-amber-300/90">Entregável: resumo do escopo aprovado • Prazo: 1 dia</p>
+                          <ProcessSlideContent index={0} />
                         </div>
                         {/* Estado 2: Construção */}
                         <div className={`absolute inset-0 p-5 pb-10 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 1 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
-                          <div className="rounded-sm border border-white/10 bg-white/[0.03] p-4">
-                            <div className="h-3 w-2/3 rounded bg-amber-300/70 mb-3" />
-                            <div className="h-2 w-full rounded bg-white/20 mb-2" />
-                            <div className="h-2 w-5/6 rounded bg-white/15 mb-4" />
-                            <div className="grid grid-cols-3 gap-2 mb-4">
-                              <div className="h-14 rounded-sm bg-cyan-300/15 border border-cyan-300/25" />
-                              <div className="h-14 rounded-sm bg-emerald-400/15 border border-emerald-400/25" />
-                              <div className="h-14 rounded-sm bg-amber-300/15 border border-amber-300/25" />
-                            </div>
-                            <div className="h-9 w-40 rounded-sm bg-amber-300 flex items-center justify-center font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-obsidian">Botão WhatsApp</div>
-                          </div>
-                          <p className="mt-4 font-mono text-xs text-amber-300/90">Acompanhamento direto • 2 revisões inclusas</p>
+                          <ProcessSlideContent index={1} />
                         </div>
                         {/* Estado 3: Lançamento */}
                         <div className={`absolute inset-0 p-5 pb-10 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 2 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
-                          <div className="flex items-center gap-3 mb-5">
-                            <span className="relative flex h-3 w-3">
-                              <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400" />
-                            </span>
-                            <p className="font-sans text-base text-offwhite font-light">Seu site está <span className="text-emerald-300 font-medium">no ar</span>, rápido no celular e pronto pro Google.</p>
-                          </div>
-                          <div className="space-y-3">
-                            {['Publicado e otimizado para buscas', 'Pronto para receber contatos no WhatsApp', 'Suporte pós-lançamento: 30 dias inclusos'].map((line) => (
-                              <div key={line} className="flex items-center gap-3 rounded-sm border border-emerald-400/20 bg-emerald-400/[0.05] px-4 py-3">
-                                <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                                <span className="font-sans text-sm text-offwhite/90 font-light">{line}</span>
-                              </div>
-                            ))}
-                          </div>
+                          <ProcessSlideContent index={2} />
                         </div>
                       </div>
                       <div className="relative z-10 flex items-center gap-2 border-t border-white/10 bg-[#0a0f18] px-4 py-3.5">
