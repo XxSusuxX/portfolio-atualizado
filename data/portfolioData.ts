@@ -97,6 +97,7 @@ export interface ServicePackageItem {
   id: string;
   name: string;
   price: string;
+  originalPrice?: string;
   deadline: string;
   description: string;
   features: string[];
@@ -314,7 +315,8 @@ export const SERVICE_PACKAGES: ServicePackageItem[] = [
   {
     id: 'landing-page',
     name: 'Landing Page',
-    price: 'A partir de R$ 890',
+    price: 'A partir de R$ 445',
+    originalPrice: 'De R$ 890',
     deadline: 'Prazo: 5 a 7 dias úteis',
     description:
       'Página única focada em apresentar seu serviço e converter visitantes em contatos no WhatsApp.',
@@ -325,12 +327,13 @@ export const SERVICE_PACKAGES: ServicePackageItem[] = [
       '2 rodadas de revisão inclusas',
     ],
     whatsappUrl:
-      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Tenho%20interesse%20no%20pacote%20de%20Landing%20Page%20e%20quero%20um%20or%C3%A7amento.',
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%205%20de%20janeiro%29%20e%20tenho%20interesse%20no%20pacote%20de%20Landing%20Page%20por%20R%24%20445.%20Quero%20um%20or%C3%A7amento.',
   },
   {
     id: 'site-institucional',
     name: 'Site Institucional',
-    price: 'A partir de R$ 1.890',
+    price: 'A partir de R$ 945',
+    originalPrice: 'De R$ 1.890',
     deadline: 'Prazo: 10 a 15 dias úteis',
     description:
       'Site completo para empresas e prestadores que precisam passar autoridade e apresentar vários serviços.',
@@ -341,13 +344,14 @@ export const SERVICE_PACKAGES: ServicePackageItem[] = [
       '2 rodadas de revisão inclusas',
     ],
     whatsappUrl:
-      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Tenho%20interesse%20no%20pacote%20de%20Site%20Institucional%20e%20quero%20um%20or%C3%A7amento.',
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%205%20de%20janeiro%29%20e%20tenho%20interesse%20no%20pacote%20de%20Site%20Institucional%20por%20R%24%20945.%20Quero%20um%20or%C3%A7amento.',
     highlight: true,
   },
   {
     id: 'sistema-sob-medida',
     name: 'Sistema sob medida / SaaS',
-    price: 'A partir de R$ 4.900 (MVP enxuto)',
+    price: 'A partir de R$ 2.450 (MVP enxuto)',
+    originalPrice: 'De R$ 4.900',
     deadline: 'Prazo: conforme escopo, definido no briefing',
     description:
       'Ferramenta criada para a rotina do seu negócio substituir planilhas, ligar atendimento ou automatizar tarefas.',
@@ -358,7 +362,7 @@ export const SERVICE_PACKAGES: ServicePackageItem[] = [
       'Implantação assistida e treinamento de uso inclusos',
     ],
     whatsappUrl:
-      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel!%20Preciso%20de%20um%20Sistema%20sob%20medida%20%2F%20SaaS%20e%20quero%20conversar%20sobre%20o%20escopo.',
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%205%20de%20janeiro%29%20e%20preciso%20de%20um%20Sistema%20sob%20medida%20/%20SaaS%20por%20R%24%202.450.%20Quero%20conversar%20sobre%20o%20escopo.',
   },
 ];
 

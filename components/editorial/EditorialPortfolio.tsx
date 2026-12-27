@@ -625,6 +625,15 @@ export const EditorialPortfolio: React.FC = () => {
                 </span>
               </div>
 
+              <div className="mb-2 flex flex-wrap items-center gap-3 rounded-md border border-amber-300/40 bg-amber-300/[0.08] px-4 py-3">
+                <span className="rounded-full bg-amber-300 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-obsidian">
+                  50% OFF
+                </span>
+                <p className="font-sans text-sm text-amber-100">
+                  Promoção de Natal válida até <strong>5 de janeiro</strong> — metade do preço nos três pacotes.
+                </p>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch pt-4">
                 {SERVICE_PACKAGES.map((pkg) => {
                   const isPremium = pkg.id === 'sistema-sob-medida';
@@ -655,7 +664,17 @@ export const EditorialPortfolio: React.FC = () => {
                         <h4 className={`font-serif font-normal ${isPremium ? 'text-2xl text-white' : 'text-xl text-offwhite'}`}>
                           {pkg.name}
                         </h4>
-                        <p className={`font-mono mt-1.5 font-semibold ${isPremium ? 'text-lg text-amber-200' : 'text-sm text-amber-300'}`}>
+                        <p className="mt-2 flex flex-wrap items-center gap-2">
+                          {pkg.originalPrice && (
+                            <span className="font-mono text-sm text-muted line-through decoration-red-400/80">
+                              {pkg.originalPrice}
+                            </span>
+                          )}
+                          <span className="rounded-full bg-amber-300 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-obsidian">
+                            50% OFF
+                          </span>
+                        </p>
+                        <p className={`font-mono mt-1 font-semibold ${isPremium ? 'text-xl text-amber-200' : 'text-base text-amber-300'}`}>
                           {pkg.price}
                         </p>
                         <p className="font-mono text-xs text-muted mt-0.5">
@@ -729,10 +748,10 @@ export const EditorialPortfolio: React.FC = () => {
               />
 
               {/* Processo sticky: texto à esquerda, interface à direita trocando com a rolagem */}
-              <div className="relative isolate grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 mb-12 items-start rounded-md border border-white/10 bg-[#05070c]/90 backdrop-blur-md p-4 sm:p-6 lg:p-8 shadow-2xl shadow-black/50">
+              <div className="relative isolate grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 mb-12 items-start rounded-md border border-white/10 bg-[#05070c] p-4 sm:p-6 lg:p-8 shadow-2xl shadow-black/50">
                 {/* Interface fixa (sticky) */}
-                <div className="lg:order-2 sticky top-20 lg:top-28 self-start w-full">
-                    <div className="relative rounded-md border border-cyan-300/25 bg-black/60 backdrop-blur-[2px] overflow-hidden shadow-2xl shadow-black/60">
+                <div className="lg:order-2 sticky top-[4.5rem] lg:top-28 self-start w-full z-30 bg-[#05070c] pb-3 lg:pb-0 shadow-[0_18px_30px_rgba(0,0,0,0.85)] lg:shadow-none">
+                    <div className="relative rounded-md border border-cyan-300/25 bg-[#0a0f18] overflow-hidden shadow-2xl shadow-black/60">
                       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
                         <span className="w-2.5 h-2.5 rounded-full bg-red-400/70" />
                         <span className="w-2.5 h-2.5 rounded-full bg-amber-300/80" />
@@ -743,7 +762,7 @@ export const EditorialPortfolio: React.FC = () => {
                           {activeStep === 2 && 'no ar — lançamento'}
                         </span>
                       </div>
-                      <div className="relative h-[300px] sm:h-[340px]">
+                      <div className="relative h-[272px] sm:h-[340px]">
                         {/* Estado 1: Briefing */}
                         <div className={`absolute inset-0 p-5 sm:p-6 transition-[opacity,transform,visibility] duration-500 ease-out motion-reduce:transition-none ${activeStep === 0 ? 'opacity-100 translate-y-0 visible delay-150' : 'opacity-0 translate-y-3 invisible pointer-events-none'}`}>
                           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-cyan-300 mb-4">O que o seu negócio precisa?</p>
@@ -807,7 +826,7 @@ export const EditorialPortfolio: React.FC = () => {
                       key={item.step}
                       ref={(el) => { stepRefs.current[i] = el; }}
                       data-step-index={i}
-                      className={`flex min-h-[42vh] sm:min-h-[48vh] lg:min-h-[72vh] flex-col justify-center rounded-md border px-5 py-8 sm:px-7 transition-[opacity,transform,border-color,background-color] duration-700 ease-out motion-reduce:transition-none ${activeStep === i ? 'opacity-100 translate-y-0 border-cyan-300/35 bg-white/[0.045]' : 'opacity-50 translate-y-2 border-white/[0.06] bg-black/30'}`}
+                      className={`flex min-h-[68vh] sm:min-h-[56vh] lg:min-h-[72vh] flex-col justify-end pb-10 lg:justify-center lg:pb-8 rounded-md border px-5 pt-8 sm:px-7 transition-[opacity,transform,border-color,background-color] duration-700 ease-out motion-reduce:transition-none ${activeStep === i ? 'opacity-100 translate-y-0 border-cyan-300/35 bg-[#0d1420]' : 'opacity-50 translate-y-2 border-white/[0.06] bg-[#070b12]'}`}
                     >
                       <span className="font-mono text-xs tracking-[0.18em] text-cyan-300 block mb-3">
                         ETAPA {item.step}
