@@ -385,7 +385,7 @@ export const EditorialPortfolio: React.FC = () => {
     if (emailStatus === 'sending') return;
     setEmailStatus('sending');
     try {
-      const response = await fetch('https://formsubmit.co/ajax/lukaodogame@gmail.com', {
+      const response = await fetch('/api/contato', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -393,17 +393,8 @@ export const EditorialPortfolio: React.FC = () => {
         },
         body: JSON.stringify({
           nome: leadName.trim(),
-          email_de_contato: leadEmail.trim(),
+          email: leadEmail.trim(),
           mensagem: leadMessage.trim(),
-          origem: 'Formulário de contato do portfólio (gabriel-suenaga.vercel.app)',
-          data_e_hora: new Intl.DateTimeFormat('pt-BR', {
-            timeZone: 'America/Sao_Paulo',
-            dateStyle: 'full',
-            timeStyle: 'short',
-          }).format(new Date()),
-          _subject: `Novo contato pelo portfólio — ${leadName.trim()}`,
-          _replyto: leadEmail.trim(),
-          _template: 'box',
         }),
       });
       const data = await response.json().catch(() => null);
