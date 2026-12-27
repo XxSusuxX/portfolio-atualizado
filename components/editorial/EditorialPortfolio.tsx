@@ -793,21 +793,38 @@ export const EditorialPortfolio: React.FC = () => {
                       </ul>
                     </div>
 
-                    <a
-                      href={pkg.whatsappUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm font-mono text-xs font-semibold uppercase tracking-[0.1em] transition-colors ${
-                        isPremium
-                          ? 'bg-amber-300 hover:bg-amber-200 text-obsidian shadow-lg shadow-amber-300/25'
-                          : isMid
-                          ? 'border border-amber-300/50 hover:bg-amber-300/10 bg-white/[0.04] text-offwhite'
-                          : 'border border-white/25 hover:border-amber-300/60 bg-white/[0.04] text-offwhite'
-                      }`}
-                    >
-                      <MessageCircle className="w-4 h-4 shrink-0" />
-                      <span>Solicitar orçamento</span>
-                    </a>
+                    <div className="flex flex-col gap-2">
+                      {pkg.paymentUrl && (
+                        <a
+                          href={pkg.paymentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex flex-col items-center justify-center gap-0.5 px-4 py-3 rounded-sm font-mono text-xs font-bold uppercase tracking-[0.1em] transition-colors bg-amber-300 hover:bg-amber-200 text-obsidian ${
+                            isPremium ? 'shadow-lg shadow-amber-300/30' : 'shadow-md shadow-amber-300/15'
+                          }`}
+                        >
+                          <span>Pagar a entrada e começar</span>
+                          {pkg.entryPrice && (
+                            <span className="text-[10px] font-semibold normal-case tracking-normal opacity-80">
+                              Entrada de {pkg.entryPrice} via Mercado Pago
+                            </span>
+                          )}
+                        </a>
+                      )}
+                      <a
+                        href={pkg.whatsappUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-sm font-mono text-xs font-semibold uppercase tracking-[0.1em] transition-colors ${
+                          isMid
+                            ? 'border border-amber-300/50 hover:bg-amber-300/10 bg-white/[0.04] text-offwhite'
+                            : 'border border-white/25 hover:border-amber-300/60 bg-white/[0.04] text-offwhite'
+                        }`}
+                      >
+                        <MessageCircle className="w-4 h-4 shrink-0" />
+                        <span>Solicitar orçamento</span>
+                      </a>
+                    </div>
                   </div>
                   );
                 })}
