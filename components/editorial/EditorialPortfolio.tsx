@@ -413,7 +413,7 @@ export const EditorialPortfolio: React.FC = () => {
         dateStyle: 'full',
         timeStyle: 'short',
       }).format(new Date());
-      const fallbackResponse = await fetch('https://formsubmit.co/ajax/lukaodogame@gmail.com', {
+      const fallbackResponse = await fetch('https://formsubmit.co/ajax/gabriel.hneus@gmail.com', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

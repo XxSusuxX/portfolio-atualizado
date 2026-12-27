@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
 
-const DESTINO = 'lukaodogame@gmail.com';
+const DESTINO = 'gabriel.hneus@gmail.com';
 const ASSUNTO = 'Mensagem do Portfolio';
 const SITE = 'https://gabriel-suenaga.vercel.app';
 
