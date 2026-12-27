@@ -392,11 +392,11 @@ export const EditorialPortfolio: React.FC = () => {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          Nome: leadName.trim(),
-          'E-mail de contato': leadEmail.trim(),
-          Mensagem: leadMessage.trim(),
-          Origem: 'Formulário de contato do portfólio (gabriel-suenaga.vercel.app)',
-          'Data e hora': new Intl.DateTimeFormat('pt-BR', {
+          nome: leadName.trim(),
+          email_de_contato: leadEmail.trim(),
+          mensagem: leadMessage.trim(),
+          origem: 'Formulário de contato do portfólio (gabriel-suenaga.vercel.app)',
+          data_e_hora: new Intl.DateTimeFormat('pt-BR', {
             timeZone: 'America/Sao_Paulo',
             dateStyle: 'full',
             timeStyle: 'short',
@@ -404,8 +404,6 @@ export const EditorialPortfolio: React.FC = () => {
           _subject: `Novo contato pelo portfólio — ${leadName.trim()}`,
           _replyto: leadEmail.trim(),
           _template: 'box',
-          _autoresponse:
-            'Olá! Obrigado pelo contato pelo meu portfólio. Recebi sua mensagem e respondo em breve. — Gabriel Suenaga',
         }),
       });
       const data = await response.json().catch(() => null);
