@@ -121,31 +121,6 @@ async function enviarViaResend(nome: string, email: string, mensagem: string, da
   return resposta.ok;
 }
 
-async function enviarViaFormSubmit(nome: string, email: string, mensagem: string, dataHora: string) {
-  const resposta = await fetch(`https://formsubmit.co/ajax/${DESTINO}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      Referer: `${SITE}/`,
-      Origin: SITE,
-    },
-    body: JSON.stringify({
-      nome,
-      email_de_contato: email,
-      mensagem,
-      origem: 'Formulário de contato do portfólio (gabriel-suenaga.vercel.app)',
-      data_e_hora: dataHora,
-      _subject: ASSUNTO,
-      _replyto: email,
-      _template: 'box',
-      _captcha: 'false',
-    }),
-  });
-  const dados = await resposta.json().catch(() => null);
-  return resposta.ok && !(dados && dados.success === false);
-}
-
 export async function POST(request: Request) {
   let corpo: { nome?: unknown; email?: unknown; mensagem?: unknown };
   try {
@@ -172,17 +147,21 @@ export async function POST(request: Request) {
   }).format(new Date());
 
   const chaveResend = process.env.RESEND_API_KEY;
+  // Sem chave do Resend, quem envia é o navegador direto ao FormSubmit
+  // (chamada server-side é rejeitada pelo FormSubmit). O frontend lê
+  // `fallback` e faz o envio direto, como funcionava antes desta rota.
+  if (!chaveResend) {
+    return NextResponse.json({ success: false, fallback: true });
+  }
   let enviado = false;
   try {
-    enviado = chaveResend
-      ? await enviarViaResend(nome, email, mensagem, dataHora, chaveResend)
-      : await enviarViaFormSubmit(nome, email, mensagem, dataHora);
+    enviado = await enviarViaResend(nome, email, mensagem, dataHora, chaveResend);
   } catch {
     enviado = false;
   }
-
   if (!enviado) {
-    return NextResponse.json({ success: false, error: 'Falha no envio.' }, { status: 502 });
+    // Resend falhou: frontend cai para o FormSubmit direto, sem perder o contato.
+    return NextResponse.json({ success: false, fallback: true });
   }
   return NextResponse.json({ success: true });
 }

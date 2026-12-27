@@ -384,21 +384,55 @@ export const EditorialPortfolio: React.FC = () => {
     e.preventDefault();
     if (emailStatus === 'sending') return;
     setEmailStatus('sending');
+    const nome = leadName.trim();
+    const email = leadEmail.trim();
+    const mensagem = leadMessage.trim();
     try {
+      // 1) Rota própria: com RESEND_API_KEY envia o e-mail personalizado.
+      // Sem chave (ou se o Resend falhar), ela responde { fallback: true }.
       const response = await fetch('/api/contato', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          nome: leadName.trim(),
-          email: leadEmail.trim(),
-          mensagem: leadMessage.trim(),
-        }),
+        body: JSON.stringify({ nome, email, mensagem }),
       });
       const data = await response.json().catch(() => null);
-      if (!response.ok || (data && data.success === false)) {
+      if (response.ok && data && data.success === true) {
+        setEmailStatus('sent');
+        setLeadMessage('');
+        return;
+      }
+      if (!data || data.fallback !== true) {
+        throw new Error('Falha no envio');
+      }
+      // 2) Fallback: navegador direto ao FormSubmit (caminho que já entregava).
+      const dataHora = new Intl.DateTimeFormat('pt-BR', {
+        timeZone: 'America/Sao_Paulo',
+        dateStyle: 'full',
+        timeStyle: 'short',
+      }).format(new Date());
+      const fallbackResponse = await fetch('https://formsubmit.co/ajax/lukaodogame@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          nome,
+          email_de_contato: email,
+          mensagem,
+          origem: 'Formulário de contato do portfólio (gabriel-suenaga.vercel.app)',
+          data_e_hora: dataHora,
+          _subject: 'Mensagem do Portfolio',
+          _replyto: email,
+          _template: 'box',
+          _captcha: 'false',
+        }),
+      });
+      const fallbackData = await fallbackResponse.json().catch(() => null);
+      if (!fallbackResponse.ok || (fallbackData && fallbackData.success === false)) {
         throw new Error('Falha no envio');
       }
       setEmailStatus('sent');
