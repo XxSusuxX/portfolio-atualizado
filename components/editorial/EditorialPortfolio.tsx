@@ -810,7 +810,7 @@ export const EditorialPortfolio: React.FC = () => {
                   50% OFF
                 </span>
                 <p className="font-sans text-sm text-amber-100">
-                  Promoção de Natal válida até <strong>5 de janeiro</strong> — metade do preço nos três pacotes.
+                  Promoção de Natal válida até <strong>31 de janeiro</strong> — metade do preço nos três pacotes.
                 </p>
               </div>
 

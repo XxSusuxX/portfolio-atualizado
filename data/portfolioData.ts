@@ -329,7 +329,7 @@ export const SERVICE_PACKAGES: ServicePackageItem[] = [
       '2 rodadas de revisão inclusas',
     ],
     whatsappUrl:
-      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%205%20de%20janeiro%29%20e%20tenho%20interesse%20no%20pacote%20de%20Landing%20Page%20por%20R%24%20445.%20Quero%20um%20or%C3%A7amento.',
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%2031%20de%20janeiro%29%20e%20tenho%20interesse%20no%20pacote%20de%20Landing%20Page%20por%20R%24%20445.%20Quero%20um%20or%C3%A7amento.',
     paymentUrl: 'https://mpago.li/27W9UTo',
     entryPrice: 'R$ 222,50',
   },
@@ -348,7 +348,7 @@ export const SERVICE_PACKAGES: ServicePackageItem[] = [
       '2 rodadas de revisão inclusas',
     ],
     whatsappUrl:
-      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%205%20de%20janeiro%29%20e%20tenho%20interesse%20no%20pacote%20de%20Site%20Institucional%20por%20R%24%20945.%20Quero%20um%20or%C3%A7amento.',
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%2031%20de%20janeiro%29%20e%20tenho%20interesse%20no%20pacote%20de%20Site%20Institucional%20por%20R%24%20945.%20Quero%20um%20or%C3%A7amento.',
     paymentUrl: 'https://mpago.li/31VNxTh',
     entryPrice: 'R$ 472,50',
     highlight: true,
@@ -368,7 +368,7 @@ export const SERVICE_PACKAGES: ServicePackageItem[] = [
       'Implantação assistida e treinamento de uso inclusos',
     ],
     whatsappUrl:
-      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%205%20de%20janeiro%29%20e%20preciso%20de%20um%20Sistema%20sob%20medida%20/%20SaaS%20por%20R%24%202.450.%20Quero%20conversar%20sobre%20o%20escopo.',
+      'https://wa.me/5544998289752?text=Ol%C3%A1%2C%20Gabriel%21%20Vi%20a%20Promo%C3%A7%C3%A3o%20de%20Natal%20%2850%25%20OFF%20at%C3%A9%2031%20de%20janeiro%29%20e%20preciso%20de%20um%20Sistema%20sob%20medida%20/%20SaaS%20por%20R%24%202.450.%20Quero%20conversar%20sobre%20o%20escopo.',
     paymentUrl: 'https://mpago.li/2948HJ1',
     entryPrice: 'R$ 1.225',
   },
